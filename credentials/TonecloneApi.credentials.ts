@@ -8,7 +8,8 @@ import type {
 export class TonecloneApi implements ICredentialType {
 	name = 'tonecloneApi';
 	displayName = 'ToneClone API';
-	documentationUrl = 'https://docs.toneclone.ai/api/authentication';
+	icon = { light: 'file:../nodes/Toneclone/toneclone.svg', dark: 'file:../nodes/Toneclone/toneclone.dark.svg' } as const;
+	documentationUrl = 'https://github.com/toneclone/n8n-nodes-toneclone#credentials';
 	properties: INodeProperties[] = [
 		{
 			displayName: 'API Key',
