@@ -1,0 +1,166 @@
+{
+  "name": "Blog post to newsletter and X drafts",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Start manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        0,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "7ce18120-f1ec-466b-b34d-57ef0c8a13e6"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2936fb8f-e743-4d11-9225-c34462159b67",
+              "name": "post",
+              "value": "On Saturday the community orchard opens for its first guided walk. The walk starts at 10 am. Bring water.",
+              "type": "string"
+            },
+            {
+              "id": "8c32822c-6998-415f-8585-e17983f563a0",
+              "name": "personaId",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Blog post",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        240,
+        272
+      ],
+      "typeVersion": 3.4,
+      "id": "e853f7c4-e198-4ff8-aed1-650ef44c25fa"
+    },
+    {
+      "parameters": {
+        "personaId": "={{ $json.personaId }}",
+        "prompt": "=Write a 40–60 word newsletter intro. Only use facts from this post: {{ $json.post }}",
+        "additionalOptions": {}
+      },
+      "name": "Newsletter intro",
+      "type": "n8n-nodes-toneclone.toneClone",
+      "position": [
+        480,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "276b450c-a849-47b0-b503-d7fb8daa825f"
+    },
+    {
+      "parameters": {
+        "personaId": "={{ $('Blog post').first().json.personaId }}",
+        "prompt": "=Write one plain text post of at most 280 characters for X. No hashtags or links. Use only these facts: {{ $('Blog post').first().json.post }}",
+        "additionalOptions": {}
+      },
+      "name": "Post for X",
+      "type": "n8n-nodes-toneclone.toneClone",
+      "position": [
+        720,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "8216b632-b97b-4cff-8ff9-63905a3d36ec"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e021c39b-99d3-4141-8be4-8288fad0ee4b",
+              "name": "newsletter",
+              "value": "={{ $('Newsletter intro').first().json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "e867557a-b9f6-418d-8250-6868fdc2d1f5",
+              "name": "x",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "f5ea2229-1074-452d-baec-c9a0fa65bf2e",
+              "name": "source",
+              "value": "={{ $('Blog post').first().json.post }}",
+              "type": "string"
+            },
+            {
+              "id": "b0b8249e-4a0a-49a7-9005-ca3ce82da9fa",
+              "name": "check",
+              "value": "Verify source claims, 40–60 words for the intro and the platform character count for X.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Review before sharing",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        960,
+        272
+      ],
+      "typeVersion": 3.4,
+      "id": "7586dd49-516b-41ea-aef8-d45c5106b4db"
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Blog post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Blog post": {
+      "main": [
+        [
+          {
+            "node": "Newsletter intro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Newsletter intro": {
+      "main": [
+        [
+          {
+            "node": "Post for X",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post for X": {
+      "main": [
+        [
+          {
+            "node": "Review before sharing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

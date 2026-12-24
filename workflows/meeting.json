@@ -1,0 +1,134 @@
+{
+  "name": "Meeting notes to a follow-up",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Start manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        0,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "fe853a16-6f48-4e70-95d7-ab10b1a6e9fd"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b8dd6983-e4bd-4a73-9e0f-ce47c0ee08bb",
+              "name": "notes",
+              "value": "Mina will send the prototype by May 6. Theo will check accessibility by May 9. May 15 is a possible launch date. No price was agreed.",
+              "type": "string"
+            },
+            {
+              "id": "47b68095-62a0-4cc3-8178-56046b11538f",
+              "name": "personaId",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Meeting notes",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        240,
+        272
+      ],
+      "typeVersion": 3.4,
+      "id": "8019281f-925a-4e92-b39c-ce2ef391f380"
+    },
+    {
+      "parameters": {
+        "personaId": "={{ $json.personaId }}",
+        "prompt": "=Write a short follow-up email using only these notes. Preserve owners and dates. Keep tentative plans tentative. Never invent a price, a name or a commitment. Return only the email body. Notes: {{ $json.notes }}",
+        "additionalOptions": {}
+      },
+      "name": "Draft follow-up",
+      "type": "n8n-nodes-toneclone.toneClone",
+      "position": [
+        480,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "75081012-4449-4d16-95be-96a0cc32d69d"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bbc51792-17bf-4813-bbd8-291625160e32",
+              "name": "draft",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "63de697b-fed3-4482-9b6e-c102fbe051df",
+              "name": "notes",
+              "value": "={{ $('Meeting notes').first().json.notes }}",
+              "type": "string"
+            },
+            {
+              "id": "647a3497-5eae-4eea-a72e-6c5fcb748dc3",
+              "name": "check",
+              "value": "Compare owners, dates, price and tentative language with the notes. Edit before sending manually.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Review before sharing",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        720,
+        272
+      ],
+      "typeVersion": 3.4,
+      "id": "48df5a02-69e1-47e5-983a-c0d0b428514a"
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Meeting notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meeting notes": {
+      "main": [
+        [
+          {
+            "node": "Draft follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft follow-up": {
+      "main": [
+        [
+          {
+            "node": "Review before sharing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
