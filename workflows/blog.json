@@ -22,12 +22,6 @@
               "name": "post",
               "value": "The community orchard has been open since 2018. Its first guided walk starts Saturday at 10 am by the north gate. Volunteers will show visitors how to identify three apple varieties. The path is gravel. Bring water and comfortable shoes.",
               "type": "string"
-            },
-            {
-              "id": "8c32822c-6998-415f-8585-e17983f563a0",
-              "name": "personaId",
-              "value": "",
-              "type": "string"
             }
           ]
         },
@@ -44,8 +38,8 @@
     },
     {
       "parameters": {
-        "personaId": "={{ $json.personaId }}",
-        "prompt": "=Write a 40–60 word newsletter introduction about the walk. Give each fact once. Distinguish the first guided walk from the opening of the orchard. Use only the source below. Return just the introduction. Source: {{ $json.post }}",
+        "personaId": "",
+        "prompt": "=Write a newsletter introduction of 45 to 55 words. Start with the event, then give practical details. Mention each fact once, using only the source. Preserve the difference between an established venue and a new event. No headline, invented descriptions or sign-off. Return only the introduction. Source: {{ $json.post }}",
         "additionalOptions": {}
       },
       "name": "Newsletter intro",
@@ -59,8 +53,8 @@
     },
     {
       "parameters": {
-        "personaId": "={{ $('Blog post').first().json.personaId }}",
-        "prompt": "=Write one social post suitable for X, up to 280 characters. Focus on when and where to meet. The walk is new, the orchard is established. Use only the original source. No hashtags or links. Source: {{ $('Blog post').first().json.post }}",
+        "personaId": "",
+        "prompt": "=Write a single post for X under 280 characters. Focus on when and where to meet. Use only the source. No hashtags, links, invented details or commentary. Source: {{ $('Blog post').first().json.post }}",
         "additionalOptions": {}
       },
       "name": "Post for X",
@@ -120,12 +114,12 @@
       "typeVersion": 1,
       "position": [
         0,
-        -112
+        -176
       ],
       "parameters": {
-        "content": "## Set up and review · two drafts per run\nUse self-hosted n8n. Install **n8n-nodes-toneclone** and connect a [ToneClone API credential](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=template&utm_content=blog) on each ToneClone step.\n\nFree includes one active API key shared across clients. If the slot is occupied, check your existing connection. Regenerating a key disconnects clients using the old one.\n\nEnter your trained persona ID in **Blog post**. Review the two outputs for repetition, dates, length and unsupported claims. Nothing posts or sends automatically.",
+        "content": "## Set up and review · two drafts per run\nUse self-hosted n8n. Install **n8n-nodes-toneclone** and connect a [ToneClone API credential](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=template&utm_campaign=n8n&utm_content=blog) on each ToneClone step.\n\nFree includes one active API key shared across clients. If the slot is occupied, check your existing connection. Regenerating a key disconnects clients using the old one.\n\nChoose the same trained voice under **Persona Name or ID** in **Newsletter intro** and **Post for X**. Review the two outputs for repetition, dates, length and unsupported claims. Nothing posts or sends automatically.",
         "width": 720,
-        "height": 336
+        "height": 392
       }
     }
   ],

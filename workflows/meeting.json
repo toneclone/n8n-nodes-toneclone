@@ -96,7 +96,7 @@
         -112
       ],
       "parameters": {
-        "content": "## Set up and review · one draft per run\nUse self-hosted n8n. Install **n8n-nodes-toneclone** and connect a [ToneClone API credential](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=template&utm_content=meeting) on each ToneClone step.\n\nFree includes one active API key shared across clients. If the slot is occupied, check your existing connection. Regenerating a key disconnects clients using the old one.\n\nChoose a trained voice in **Draft follow-up → Persona Name or ID**. Try the fictional notes first. Compare the result with the notes before sending manually. Nothing posts or sends automatically.",
+        "content": "## Set up and review · one draft per run\nUse self-hosted n8n. Install **n8n-nodes-toneclone** and connect a [ToneClone API credential](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=template&utm_campaign=n8n&utm_content=meeting) on each ToneClone step.\n\nFree includes one active API key shared across clients. If the slot is occupied, check your existing connection. Regenerating a key disconnects clients using the old one.\n\nChoose a trained voice in **Draft follow-up → Persona Name or ID**. Try the fictional notes first. Compare the result with the notes before sending manually. Nothing posts or sends automatically.",
         "width": 720,
         "height": 336
       }
