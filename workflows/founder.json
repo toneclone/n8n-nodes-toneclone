@@ -109,7 +109,7 @@
     {
       "parameters": {
         "personaId": "",
-        "prompt": "=Write a short first-person LinkedIn post about this one excerpt. Lead with the key fact in your own words, avoid repeating entire sentences from the excerpt and end with a question for readers. No quotes, invented reasons, results or new facts. Use only this excerpt: {{ $json.angle }}",
+        "prompt": "=Write a short first-person LinkedIn post about this one excerpt. Open with the key fact in fresh words. Preserve who did what. Keep we for team decisions and never change we to I. End with a question for readers. No quotes, invented reasons, results or new facts. Use only this excerpt: {{ $json.angle }}",
         "additionalOptions": {}
       },
       "name": "Draft LinkedIn post",
@@ -140,7 +140,7 @@
             {
               "id": "38239e0a-0289-4576-b834-598c3ee6482e",
               "name": "check",
-              "value": "Confirm the founder approves the voice and facts. Remove any invented quotes.",
+              "value": "Check who took each action. Preserve team credit, remove invented quotes and get founder approval.",
               "type": "string"
             },
             {
