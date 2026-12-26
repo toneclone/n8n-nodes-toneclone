@@ -35,7 +35,7 @@ describe('ToneClone Node', () => {
 
 		test('should have proper branding', () => {
 			expect(node.description.icon).toEqual({ light: 'file:toneclone.svg', dark: 'file:toneclone.dark.svg' });
-			expect(node.description.description).toContain('Write with AI in your voice and style');
+			expect(node.description.description).toContain('Draft emails and posts in your own writing voice');
 		});
 
 		test('should have correct connection configuration', () => {

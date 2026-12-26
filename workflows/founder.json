@@ -1,5 +1,5 @@
 {
-  "name": "Founder interview to a LinkedIn draft",
+  "name": "Draft a founder post from one interview excerpt",
   "active": false,
   "nodes": [
     {
@@ -61,13 +61,13 @@
             {
               "id": "b441889c-5d94-4465-af38-19a244911fa2",
               "name": "angleA",
-              "value": "={{ $json.transcript.split('.')[0].trim() }}",
+              "value": "We moved the workshop from Monday to Thursday after neighbors asked for a later slot.",
               "type": "string"
             },
             {
               "id": "a8d696f8-3378-4091-905b-1c496b083bbe",
               "name": "angleB",
-              "value": "={{ $json.transcript.split('.')[1].trim() }}",
+              "value": "Twelve neighbors came. We have not measured repeat attendance.",
               "type": "string"
             }
           ]
@@ -104,6 +104,12 @@
               "name": "angle",
               "value": "={{ $json.angleA }}",
               "type": "string"
+            },
+            {
+              "id": "decab876-d46f-4cb1-b6e4-fe910d98745e",
+              "name": "validExcerpts",
+              "type": "boolean",
+              "value": "={{ !!($json.angleA.trim() && $json.angleB.trim() && $json.angleA.trim() !== $json.angleB.trim() && $json.transcript.includes($json.angleA) && $json.transcript.includes($json.angleB)) }}"
             }
           ]
         },
@@ -121,13 +127,13 @@
     {
       "parameters": {
         "personaId": "={{ $json.personaId }}",
-        "prompt": "=Write a first-person LinkedIn draft under 120 words about this angle only: {{ $json.angle }}. Use only facts from this transcript. No quotes, invented outcomes or causal claims. Transcript: {{ $json.transcript }}",
+        "prompt": "=Write a short first-person LinkedIn post about this one excerpt. Paraphrase the point in a fresh opening and end with a question for readers. No quotes, invented reasons, results or new facts. Use only this excerpt: {{ $json.angle }}",
         "additionalOptions": {}
       },
       "name": "Draft LinkedIn post",
       "type": "n8n-nodes-toneclone.toneClone",
       "position": [
-        960,
+        1200,
         272
       ],
       "typeVersion": 1,
@@ -154,6 +160,12 @@
               "name": "check",
               "value": "Confirm the founder approves the voice and facts. Remove any invented quotes.",
               "type": "string"
+            },
+            {
+              "id": "79115ab2-f947-4e4b-b179-c4583ab28dcf",
+              "name": "chosenExcerpt",
+              "value": "={{ $('Choose one angle').first().json.angle }}",
+              "type": "string"
             }
           ]
         },
@@ -162,11 +174,73 @@
       "name": "Review before sharing",
       "type": "n8n-nodes-base.set",
       "position": [
-        1200,
+        1440,
         272
       ],
       "typeVersion": 3.4,
       "id": "2f43132d-f7d9-4f81-800f-694a70ab8998"
+    },
+    {
+      "id": "3a32bae2-fefe-4773-8db4-0c4da7b69b0c",
+      "name": "Setup and review",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -112
+      ],
+      "parameters": {
+        "content": "## Set up and review · one draft per run\nUse self-hosted n8n. Install **n8n-nodes-toneclone** and connect a [ToneClone API credential](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=template&utm_content=founder) on each ToneClone step.\n\nFree includes one active API key shared across clients. If the slot is occupied, check your existing connection. Regenerating a key disconnects clients using the old one.\n\nEnter a trained persona ID in **Founder interview**. Paste two exact excerpts into **Identify two angles**. In **Choose one angle**, set angle to A or B. Check both against the transcript before generating. Nothing posts or sends automatically.",
+        "width": 720,
+        "height": 336
+      }
+    },
+    {
+      "id": "11288343-8a0f-44a6-b497-bcb6e82a56cc",
+      "name": "Check excerpts",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        272
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "951d6746-f7d7-4a0e-8d1f-97b886285236",
+              "leftValue": "={{ $json.validExcerpts && [$('Identify two angles').first().json.angleA, $('Identify two angles').first().json.angleB].includes($json.angle) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "dcfe8761-b5c6-41cc-b96e-2d2a0af99e3c",
+      "name": "Fix interview excerpts",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        512
+      ],
+      "parameters": {
+        "errorMessage": "Paste two distinct excerpts from the transcript and select one of them in Choose one angle."
+      }
     }
   ],
   "connections": {
@@ -207,7 +281,7 @@
       "main": [
         [
           {
-            "node": "Draft LinkedIn post",
+            "node": "Check excerpts",
             "type": "main",
             "index": 0
           }
@@ -219,6 +293,24 @@
         [
           {
             "node": "Review before sharing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check excerpts": {
+      "main": [
+        [
+          {
+            "node": "Draft LinkedIn post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fix interview excerpts",
             "type": "main",
             "index": 0
           }

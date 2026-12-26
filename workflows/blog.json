@@ -1,5 +1,5 @@
 {
-  "name": "Blog post to newsletter and X drafts",
+  "name": "Draft a newsletter introduction and social post from a blog post",
   "active": false,
   "nodes": [
     {
@@ -20,7 +20,7 @@
             {
               "id": "2936fb8f-e743-4d11-9225-c34462159b67",
               "name": "post",
-              "value": "On Saturday the community orchard opens for its first guided walk. The walk starts at 10 am. Bring water.",
+              "value": "The community orchard has been open since 2018. Its first guided walk starts Saturday at 10 am by the north gate. Volunteers will show visitors how to identify three apple varieties. The path is gravel. Bring water and comfortable shoes.",
               "type": "string"
             },
             {
@@ -45,7 +45,7 @@
     {
       "parameters": {
         "personaId": "={{ $json.personaId }}",
-        "prompt": "=Write a 40–60 word newsletter intro. Only use facts from this post: {{ $json.post }}",
+        "prompt": "=Write a 40–60 word newsletter introduction about the walk. Give each fact once. Distinguish the first guided walk from the opening of the orchard. Use only the source below. Return just the introduction. Source: {{ $json.post }}",
         "additionalOptions": {}
       },
       "name": "Newsletter intro",
@@ -60,7 +60,7 @@
     {
       "parameters": {
         "personaId": "={{ $('Blog post').first().json.personaId }}",
-        "prompt": "=Write one plain text post of at most 280 characters for X. No hashtags or links. Use only these facts: {{ $('Blog post').first().json.post }}",
+        "prompt": "=Write one social post suitable for X, up to 280 characters. Focus on when and where to meet. The walk is new, the orchard is established. Use only the original source. No hashtags or links. Source: {{ $('Blog post').first().json.post }}",
         "additionalOptions": {}
       },
       "name": "Post for X",
@@ -112,6 +112,21 @@
       ],
       "typeVersion": 3.4,
       "id": "7586dd49-516b-41ea-aef8-d45c5106b4db"
+    },
+    {
+      "id": "c7d210f0-8251-4806-9e7b-ec229eccad00",
+      "name": "Setup and review",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -112
+      ],
+      "parameters": {
+        "content": "## Set up and review · two drafts per run\nUse self-hosted n8n. Install **n8n-nodes-toneclone** and connect a [ToneClone API credential](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=template&utm_content=blog) on each ToneClone step.\n\nFree includes one active API key shared across clients. If the slot is occupied, check your existing connection. Regenerating a key disconnects clients using the old one.\n\nEnter your trained persona ID in **Blog post**. Review the two outputs for repetition, dates, length and unsupported claims. Nothing posts or sends automatically.",
+        "width": 720,
+        "height": 336
+      }
     }
   ],
   "connections": {

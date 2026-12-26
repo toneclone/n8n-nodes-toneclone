@@ -1,5 +1,5 @@
 {
-  "name": "Meeting notes to a follow-up",
+  "name": "Draft a follow-up email from meeting notes in your own voice with ToneClone",
   "active": false,
   "nodes": [
     {
@@ -22,12 +22,6 @@
               "name": "notes",
               "value": "Mina will send the prototype by May 6. Theo will check accessibility by May 9. May 15 is a possible launch date. No price was agreed.",
               "type": "string"
-            },
-            {
-              "id": "47b68095-62a0-4cc3-8178-56046b11538f",
-              "name": "personaId",
-              "value": "",
-              "type": "string"
             }
           ]
         },
@@ -44,7 +38,7 @@
     },
     {
       "parameters": {
-        "personaId": "={{ $json.personaId }}",
+        "personaId": "",
         "prompt": "=Write a short follow-up email using only these notes. Preserve owners and dates. Keep tentative plans tentative. Never invent a price, a name or a commitment. Return only the email body. Notes: {{ $json.notes }}",
         "additionalOptions": {}
       },
@@ -91,6 +85,21 @@
       ],
       "typeVersion": 3.4,
       "id": "48df5a02-69e1-47e5-983a-c0d0b428514a"
+    },
+    {
+      "id": "cd915254-f1a8-4e78-ad81-5fbd6a84be5b",
+      "name": "Setup and review",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -112
+      ],
+      "parameters": {
+        "content": "## Set up and review · one draft per run\nUse self-hosted n8n. Install **n8n-nodes-toneclone** and connect a [ToneClone API credential](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=template&utm_content=meeting) on each ToneClone step.\n\nFree includes one active API key shared across clients. If the slot is occupied, check your existing connection. Regenerating a key disconnects clients using the old one.\n\nChoose a trained voice in **Draft follow-up → Persona Name or ID**. Try the fictional notes first. Compare the result with the notes before sending manually. Nothing posts or sends automatically.",
+        "width": 720,
+        "height": 336
+      }
     }
   ],
   "connections": {

@@ -77,7 +77,7 @@ export class ToneClone implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Write with AI in your voice and style - Generate writing that sounds like you, not a robot',
+			'Draft emails and posts in your own writing voice',
 		defaults: {
 			name: 'ToneClone',
 		},

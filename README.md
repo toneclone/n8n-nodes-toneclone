@@ -1,12 +1,14 @@
 # ToneClone for n8n
 
-ToneClone for n8n is an [n8n](https://n8n.io/) community node that lets you write with and train ToneClone personas directly from your workflows. Use it to write with AI without sounding like AI - in your unique voice and style, capture new training material, and orchestrate ToneClone alongside the rest of your automation stack.
+Draft emails and posts in your own writing voice with a trained ToneClone persona. In this self-hosted [n8n](https://n8n.io/) example, paste meeting notes and compare a follow-up email draft with the source. Nothing sends automatically.
 
-- **Write content with your persona:** Ask a trained persona to draft emails, posts, documents, and more.
-- **Submit new training data:** Upload plain text or binary files (PDF, DOCX, TXT, etc.) to improve a persona.
-- **Work with knowledge cards:** Pull structured knowledge into your generations so responses stay accurate.
+**Before importing** — Enable community nodes, train a voice and have a ToneClone API key ready. Free includes one active API key shared across clients. If the slot is occupied, check your existing connection. Regenerating a key disconnects clients using the old one.
 
-This repository contains the full source, tests, and packaging assets for the `n8n-nodes-toneclone` npm package.
+[Set up the meeting example](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows) · [Download workflow JSON](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/main/workflows/meeting.json)
+
+![Simulated n8n output showing the draft, notes and review checklist](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/main/docs/meeting-review.jpg)
+
+*Simulated example from the earlier editor export. The latest version selects the voice in Draft follow-up.*
 
 ## Installation
 
@@ -25,7 +27,7 @@ npm install --legacy-peer-deps n8n-nodes-toneclone
 
 The node uses a single credential type: **ToneClone API**.
 
-1. Sign in to [ToneClone](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=readme) and generate an API key from *Settings → API Keys*.
+1. Sign in to [ToneClone](https://app.toneclone.ai/api-keys?utm_source=github&utm_medium=readme&utm_content=meeting) and use an available API key or create one if your plan allows.
 2. In n8n, open *Credentials → New → ToneClone API*.
 3. Paste your API key (`tc_…`) and leave the API URL set to `https://api.toneclone.ai` unless you are targeting a private environment.
 4. Click *Test* to verify connectivity with GET `/user`. Free includes one API key and 15 drafts per month.
@@ -56,7 +58,7 @@ The node uses a single credential type: **ToneClone API**.
 
 ### Generate a follow-up email
 
-[Import the meeting workflow](https://github.com/toneclone/n8n-nodes-toneclone/blob/main/workflows/meeting.json) and follow the [setup guide](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows). Set the trained persona ID in Meeting notes and attach your credential. The final step shows `content` beside the original notes for human review. One successful run uses one draft. Nothing sends automatically. Leave retries off and check history after a timeout.
+[Import the meeting workflow](https://github.com/toneclone/n8n-nodes-toneclone/blob/main/workflows/meeting.json) and follow the [setup guide](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows). Choose a trained voice in Draft follow-up and attach your credential. The final step shows `content` beside the original notes for human review. One successful run uses one draft. Nothing sends automatically. Leave retries off and check history after a timeout.
 
 ### Upload an existing document for training
 
@@ -86,7 +88,7 @@ npm run build
 
 ## Resources
 
-- [Manage ToneClone API keys](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=readme)
+- [Manage ToneClone API keys](https://app.toneclone.ai/api-keys?utm_source=github&utm_medium=readme&utm_content=meeting)
 - [Community nodes guide](https://docs.n8n.io/integrations/community-nodes/using-community-nodes/)
 - [Workflow examples and troubleshooting](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows)
 
