@@ -3,7 +3,7 @@
   "version": "1.0.4",
   "description": "n8n community node for drafting emails and posts in your own writing voice with ToneClone.",
   "license": "MIT",
-  "homepage": "https://github.com/toneclone/n8n-nodes-toneclone#readme",
+  "homepage": "https://toneclone.ai/n8n/?utm_source=npm&utm_medium=package&utm_campaign=n8n",
   "keywords": [
     "n8n-community-node-package",
     "ai",
