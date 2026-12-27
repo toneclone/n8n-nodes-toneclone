@@ -1,8 +1,10 @@
 {
-	"node": "n8n-nodes-toneclone",
+	"node": "n8n-nodes-toneclone.toneClone",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["Development", "Developer Tools"],
+	"categories": [
+		"Productivity"
+	],
 	"resources": {
 		"credentialDocumentation": [
 			{
@@ -14,5 +16,18 @@
 				"url": "https://github.com/toneclone/n8n-nodes-toneclone#readme"
 			}
 		]
-	}
+	},
+	"alias": [
+		"writing",
+		"voice",
+		"persona",
+		"email",
+		"follow-up",
+		"meeting",
+		"draft",
+		"post",
+		"style",
+		"copywriting",
+		"tone"
+	]
 }

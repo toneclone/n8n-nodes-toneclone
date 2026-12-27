@@ -17,7 +17,7 @@ describe('TonecloneApi Credentials', () => {
 		});
 
 		test('should have documentation URL', () => {
-			expect(credentials.documentationUrl).toBe('https://docs.toneclone.ai/api/authentication');
+			expect(credentials.documentationUrl).toBe('https://github.com/toneclone/n8n-nodes-toneclone#credentials');
 		});
 	});
 

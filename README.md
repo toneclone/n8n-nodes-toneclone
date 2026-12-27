@@ -1,34 +1,36 @@
 # ToneClone for n8n
 
-ToneClone for n8n is an [n8n](https://n8n.io/) community node that lets you write with and train ToneClone personas directly from your workflows. Use it to write with AI without sounding like AI - in your unique voice and style, capture new training material, and orchestrate ToneClone alongside the rest of your automation stack.
+Draft emails and posts in your own writing voice with a trained ToneClone persona. In this self-hosted [n8n](https://n8n.io/) example, paste meeting notes and compare a follow-up email draft with the source. Nothing sends automatically.
 
-- **Write content with your persona:** Ask a trained persona to draft emails, posts, documents, and more.
-- **Submit new training data:** Upload plain text or binary files (PDF, DOCX, TXT, etc.) to improve a persona.
-- **Work with knowledge cards:** Pull structured knowledge into your generations so responses stay accurate.
+**Before importing** — Enable community nodes, train a voice and have a ToneClone API key ready. Free includes one active API key shared across clients. If the slot is occupied, check your existing connection. Regenerating a key disconnects clients using the old one.
 
-This repository contains the full source, tests, and packaging assets for the `n8n-nodes-toneclone` npm package.
+[Set up the meeting example](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows) · [Copy workflow URL for Import from URL](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/e66de1b75acea047df4d822b4385c9c96f176b08/workflows/meeting.json)
+
+![n8n output showing the draft, notes and review checklist](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/main/docs/meeting-review.jpg)
+
+*A live ToneClone draft replayed in a local n8n editor with fictional meeting notes.*
 
 ## Installation
 
-1. Launch your self-hosted n8n instance (v1.38.0 or later recommended).
+1. Launch your self-hosted n8n instance with community packages enabled.
 2. Open *Settings → Community Nodes* in the editor UI.
 3. Add the package name `n8n-nodes-toneclone` and confirm the warning prompt.
 4. After installation, search for **ToneClone** in the node palette.
 
-Alternatively, install via the CLI:
+Alternatively, from your self-hosted n8n nodes directory, install and restart n8n:
 
 ```bash
-npm install n8n-nodes-toneclone
+npm install --legacy-peer-deps n8n-nodes-toneclone
 ```
 
 ## Credentials
 
 The node uses a single credential type: **ToneClone API**.
 
-1. Sign in to [ToneClone](https://app.toneclone.ai/api-keys) and generate an API key from *Settings → API Keys*.
+1. Sign in to [ToneClone](https://app.toneclone.ai/api-keys?utm_source=github&utm_medium=readme&utm_campaign=n8n) and use an available API key or create one if your plan allows.
 2. In n8n, open *Credentials → New → ToneClone API*.
 3. Paste your API key (`tc_…`) and leave the API URL set to `https://api.toneclone.ai` unless you are targeting a private environment.
-4. Click *Test* to verify connectivity.
+4. Click *Test* to verify connectivity with GET `/user`. Free includes one API key and 15 drafts per month.
 
 > Built-in personas are read-only. Upload operations require a persona that you or your team owns.
 
@@ -52,14 +54,15 @@ The node uses a single credential type: **ToneClone API**.
   - *Persona* – Target persona to train.
   - *Input Binary Field* – Name of the binary property holding the file.
 
+## Use with an AI Agent
+
+In self-hosted n8n 1.107.3, open the AI Agent’s **Tool** connector and search for **ToneClone**. Choose **Write with Your Persona**, set the credential and voice, and review the returned text. Each successful generation uses a draft. The examples below run manually and require no agent.
+
 ## Usage
 
 ### Generate a follow-up email
 
-1. Start with a **HTTP Request** or **Trigger** node that captures meeting details.
-2. Add **ToneClone → Write with Your Persona**, select a persona, and map the meeting summary into the *Prompt*.
-3. Optional: attach a knowledge card containing your personal details or contact info.
-4. Use the response in downstream steps (e.g., send via Gmail or Slack).
+[Import the meeting workflow](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/e66de1b75acea047df4d822b4385c9c96f176b08/workflows/meeting.json) and follow the [setup guide](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows). Choose a trained voice in Draft follow-up and attach your credential. The final step maps `content` to `draft` and shows it beside the original notes for human review. One successful run uses one draft. Nothing sends automatically. Leave retries off and check history after a timeout.
 
 ### Upload an existing document for training
 
@@ -69,19 +72,19 @@ The node uses a single credential type: **ToneClone API**.
 
 ## Compatibility
 
-- Requires n8n **1.38.0+** (tested on 1.38.x and 1.39.x).
-- Node is written in TypeScript and compiled to JavaScript during the `npm publish` process.
+- Tested on self-hosted n8n 1.107.3 against the live ToneClone API and test fixtures. Cloud availability is unconfirmed.
+- Node is written in TypeScript and compiled to JavaScript by the GitHub Actions release workflow.
 - Uses only the built-in `n8n-workflow` peer dependency—no runtime dependencies are bundled.
 
 ## Development
 
 ```bash
 # Install dependencies
-yarn install  # or npm install
+npm ci
 
 # Lint and test
 npm run lint
-npm test
+npm test -- --runInBand
 
 # Build distributable assets
 npm run build
@@ -89,9 +92,9 @@ npm run build
 
 ## Resources
 
-- [ToneClone Documentation](https://toneclone.ai/n8n)
-- [ToneClone API Authentication](https://toneclone.ai/api)
-- [n8n Community Nodes Guide](https://docs.n8n.io/integrations/#community-nodes)
+- [Manage ToneClone API keys](https://app.toneclone.ai/api-keys?utm_source=github&utm_medium=readme&utm_campaign=n8n)
+- [Community nodes guide](https://docs.n8n.io/integrations/community-nodes/using-community-nodes/)
+- [Workflow examples and troubleshooting](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows)
 
 ## License
 

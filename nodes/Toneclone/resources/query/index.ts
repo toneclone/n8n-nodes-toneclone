@@ -17,25 +17,6 @@ export const queryDescription: INodeProperties[] = [
 				value: 'generate',
 				action: 'Write with your persona',
 				description: 'Write with your ToneClone persona',
-				routing: {
-					request: {
-						method: 'POST',
-						url: '/query',
-						headers: {
-							'Content-Type': 'application/json',
-						},
-						body: {
-							personaId: '={{$parameter.personaId}}',
-							prompt: '={{$parameter.prompt}}',
-							knowledgeCardIds: '={{$parameter.knowledgeCardIds}}',
-							context: '={{$parameter.additionalOptions.context}}',
-							formality: '={{$parameter.additionalOptions.formality}}',
-							readingLevel: '={{$parameter.additionalOptions.readingLevel}}',
-							length: '={{$parameter.additionalOptions.length}}',
-							streaming: false,
-						},
-					},
-				},
 			},
 		],
 		default: 'generate',
