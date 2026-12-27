@@ -1,14 +1,19 @@
 # Drafts for human review
 
-Use self-hosted n8n with community packages enabled. Install `n8n-nodes-toneclone` under **Settings → Community Nodes** and restart if the node is missing. These examples were tested with the 1.0.4 candidate on n8n 1.107.3 against the live ToneClone API and test fixtures. Cloud availability is unconfirmed.
+In self-hosted n8n, enable community packages and install or update `n8n-nodes-toneclone` under **Settings → Community Nodes**. We tested the meeting draft with OAuth2 on self-hosted n8n 2.48.7 and ToneClone 1.1.0. We haven’t tested n8n Cloud.
 
-Free includes one active API key shared across clients. If the slot is occupied, check your existing connection. Regenerating a key disconnects clients using the old one.
+## Connect ToneClone
+
+- **OAuth2** on versions supporting dynamic client registration uses no API key slot. Choose **OAuth2** under **Authentication** and create a **ToneClone OAuth2 API** credential. In editors with a single credential picker, choose **Create new credential** and select **OAuth2**. Leave automatic registration enabled. Click **Connect**. Sign in or use **Switch account** before continuing. Check the account, permissions and full callback URL on the approval screen. Choose **Approve** only if the address belongs to your n8n instance. The callback ends in `/rest/oauth2-credential/callback`. If n8n asks for a client ID, update n8n or use an API key.
+- **API Key** is the default. Store an [available key](https://app.toneclone.ai/api-keys?utm_source=github&utm_medium=guide&utm_campaign=n8n&utm_content=meeting) only in a **ToneClone API** credential and test it. Free includes one active key. Regenerating it disconnects clients that use it.
+
+If n8n shows **Error fetching options from ToneClone** after **Account connected**, open the menu beside **Persona Name or ID** and choose **Refresh List**. Repeat for **Knowledge Card Names or IDs** if needed. Refreshing a list uses no drafts. You can also close and reopen the node.
 
 ## Draft a follow-up email from meeting notes in your own voice with ToneClone
 
-1. [Train a voice](https://app.toneclone.ai/personas?utm_source=github&utm_medium=guide&utm_campaign=n8n&utm_content=meeting) and check [API key availability](https://app.toneclone.ai/api-keys?utm_source=github&utm_medium=guide&utm_campaign=n8n&utm_content=meeting). Free includes 15 monthly drafts.
-2. In a new workflow choose **… → Import from URL** and paste the [raw meeting workflow link](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/e66de1b75acea047df4d822b4385c9c96f176b08/workflows/meeting.json). For a local copy, download [meeting.json](meeting.json) and choose **Import from File**. Leave it inactive.
-3. In **Draft follow-up**, attach a **ToneClone API** credential and test it with the default API URL. Keep the key only in the credential. Choose a trained voice from **Persona Name or ID**.
+1. [Train a voice](https://app.toneclone.ai/personas?utm_source=github&utm_medium=guide&utm_campaign=n8n&utm_content=meeting). Free includes 15 monthly drafts.
+2. In a new workflow choose **… → Import from URL** and paste the [raw meeting workflow link](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/c3a3cb7f972e7e298ae9a8b8eaa60dd897ef88d6/workflows/meeting.json). For a local copy, download [meeting.json](meeting.json) and choose **Import from File**. Leave it inactive.
+3. In **Draft follow-up**, select or create the credential you want to use as described above. Check any credential n8n selected automatically. Choose a trained voice from **Persona Name or ID**.
 4. Keep the fictional notes for the first run. Click **Execute workflow** once. Open **Review before sharing** and compare the draft with the notes. Check each owner, date, uncertainty and price before copying anything into an email. Nothing sends automatically. A successful run uses one draft.
 
 **Before**
