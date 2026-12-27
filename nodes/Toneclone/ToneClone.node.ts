@@ -34,10 +34,38 @@ function baseUrl(credentials: Record<string, unknown>): string {
 		.replace(/\/+$/, '');
 }
 
-async function list(context: ILoadOptionsFunctions | IExecuteFunctions, url: string) {
-	const baseURL = baseUrl(await context.getCredentials('tonecloneApi'));
-	const data = await context.helpers.httpRequestWithAuthentication.call(context, 'tonecloneApi', {
+type Auth = 'tonecloneApi' | 'tonecloneOAuth2Api';
+
+function credentialFor(value: unknown): Auth {
+	return value === 'oauth2' ? 'tonecloneOAuth2Api' : 'tonecloneApi';
+}
+
+async function apiOrigin(context: ILoadOptionsFunctions | IExecuteFunctions, auth: Auth) {
+	// Never forward an OAuth bearer to a custom API-key endpoint.
+	if (auth === 'tonecloneOAuth2Api') return 'https://api.toneclone.ai';
+	return baseUrl(await context.getCredentials(auth));
+}
+
+// A new OAuth account may open a dropdown before its first execution.
+// /user bootstraps the account before plan-gated reads and refreshes stale tokens.
+async function checkOAuth(context: ILoadOptionsFunctions | IExecuteFunctions, auth: Auth) {
+	if (auth !== 'tonecloneOAuth2Api') return;
+	const baseURL = await apiOrigin(context, auth);
+	await context.helpers.httpRequestWithAuthentication.call(context, auth, {
 		method: 'GET',
+		baseURL,
+		url: '/user',
+		disableFollowRedirect: true,
+		headers: { 'X-Client': getClientHeader(baseURL) },
+		json: true,
+	});
+}
+
+async function list(context: ILoadOptionsFunctions | IExecuteFunctions, url: string, auth: Auth) {
+	const baseURL = await apiOrigin(context, auth);
+	const data = await context.helpers.httpRequestWithAuthentication.call(context, auth, {
+		method: 'GET',
+		disableFollowRedirect: true,
 		url,
 		baseURL,
 		headers: { 'X-Client': getClientHeader(baseURL) },
@@ -76,8 +104,7 @@ export class ToneClone implements INodeType {
 		group: ['output'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description:
-			'Draft emails and posts in your own writing voice',
+		description: 'Draft emails and posts in your own writing voice',
 		defaults: {
 			name: 'ToneClone',
 		},
@@ -87,12 +114,30 @@ export class ToneClone implements INodeType {
 			{
 				name: 'tonecloneApi',
 				required: true,
+				displayOptions: { show: { authentication: ['apiKey'] } },
+			},
+			{
+				name: 'tonecloneOAuth2Api',
+				required: true,
+				displayOptions: { show: { authentication: ['oauth2'] } },
 			},
 		],
 		requestDefaults: {
 			baseURL: '={{$credentials.apiUrl}}',
 		},
 		properties: [
+			{
+				displayName: 'Authentication',
+				name: 'authentication',
+				type: 'options',
+				noDataExpression: true,
+				options: [
+					{ name: 'API Key', value: 'apiKey' },
+					{ name: 'OAuth2', value: 'oauth2' },
+				],
+				// Existing workflows have no authentication parameter.
+				default: 'apiKey',
+			},
 			{
 				displayName: 'Resource',
 				name: 'resource',
@@ -120,11 +165,13 @@ export class ToneClone implements INodeType {
 	methods = {
 		loadOptions: {
 			async getPersonas(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
-				const own = await list(this, '/personas');
+				const auth = credentialFor(this.getCurrentNodeParameter('authentication'));
+				await checkOAuth(this, auth);
+				const own = await list(this, '/personas', auth);
 				const builtIn =
 					this.getCurrentNodeParameter('resource') === 'training'
 						? []
-						: await list(this, '/personas/builtin');
+						: await list(this, '/personas/builtin', auth);
 				return [
 					...own.map((p) => ({
 						name: p.name,
@@ -139,7 +186,9 @@ export class ToneClone implements INodeType {
 				];
 			},
 			async getKnowledgeCards(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
-				const cards = await list(this, '/knowledge');
+				const auth = credentialFor(this.getCurrentNodeParameter('authentication'));
+				await checkOAuth(this, auth);
+				const cards = await list(this, '/knowledge', auth);
 				return cards.map((card) => ({
 					name: card.name,
 					value: card.knowledgeCardId,
@@ -157,12 +206,21 @@ export class ToneClone implements INodeType {
 			const resource = this.getNodeParameter('resource', i) as string;
 			const operation = this.getNodeParameter('operation', i) as string;
 
+			const auth = credentialFor(this.getNodeParameter('authentication', i, 'apiKey'));
+			let checkingConnection = false;
 			try {
 				const personaId = String(this.getNodeParameter('personaId', i, '') || '').trim();
 				if (!personaId)
 					throw new NodeOperationError(this.getNode(), 'Select a ToneClone persona before running');
-				const baseURL = baseUrl(await this.getCredentials('tonecloneApi'));
+				const baseURL = await apiOrigin(this, auth);
 				const client = getClientHeader(baseURL);
+				if (auth === 'tonecloneOAuth2Api') {
+					// n8n refreshes on a thrown 401. Do this on a safe read before a
+					// billable draft, which deliberately does not throw or replay on 401.
+					checkingConnection = true;
+					await checkOAuth(this, auth);
+					checkingConnection = false;
+				}
 				if (resource === 'query' && operation === 'generate') {
 					const prompt = this.getNodeParameter('prompt', i) as string;
 					const knowledgeCardIdsRaw = this.getNodeParameter('knowledgeCardIds', i, []) as
@@ -182,7 +240,7 @@ export class ToneClone implements INodeType {
 
 					const isBuiltInPersona =
 						knowledgeCardIds.length > 0 &&
-						(await list(this, '/personas/builtin')).some((p) => p.personaId === personaId);
+						(await list(this, '/personas/builtin', auth)).some((p) => p.personaId === personaId);
 
 					const requestBody: Record<string, unknown> = {
 						personaId,
@@ -210,25 +268,21 @@ export class ToneClone implements INodeType {
 						requestBody.length = additionalOptions.length;
 					}
 
-					const response = await this.helpers.httpRequestWithAuthentication.call(
-						this,
-						'tonecloneApi',
-						{
-							method: 'POST',
-							url: '/query',
-							// Handle 401 here so n8n's auth helper cannot replay this billable POST.
-							ignoreHttpStatusErrors: true,
-							returnFullResponse: true,
-							disableFollowRedirect: true,
-							json: true,
-							baseURL,
-							headers: {
-								'Content-Type': 'application/json',
-								'X-Client': client,
-							},
-							body: requestBody,
+					const response = await this.helpers.httpRequestWithAuthentication.call(this, auth, {
+						method: 'POST',
+						url: '/query',
+						// Handle 401 here so n8n's auth helper cannot replay this billable POST.
+						ignoreHttpStatusErrors: true,
+						returnFullResponse: true,
+						disableFollowRedirect: true,
+						json: true,
+						baseURL,
+						headers: {
+							'Content-Type': 'application/json',
+							'X-Client': client,
 						},
-					);
+						body: requestBody,
+					});
 
 					if (response.statusCode < 200 || response.statusCode >= 300) {
 						throw new NodeApiError(
@@ -280,21 +334,18 @@ export class ToneClone implements INodeType {
 						source: 'n8n',
 					};
 
-					const uploadResponse = await this.helpers.httpRequestWithAuthentication.call(
-						this,
-						'tonecloneApi',
-						{
-							method: 'POST',
-							url: '/files/text',
-							baseURL,
-							headers: {
-								'Content-Type': 'application/json',
-								'X-Client': client,
-							},
-							body: requestBody,
-							json: true,
+					const uploadResponse = await this.helpers.httpRequestWithAuthentication.call(this, auth, {
+						method: 'POST',
+						disableFollowRedirect: true,
+						url: '/files/text',
+						baseURL,
+						headers: {
+							'Content-Type': 'application/json',
+							'X-Client': client,
 						},
-					);
+						body: requestBody,
+						json: true,
+					});
 
 					const uploadJson = ensureJsonObject(uploadResponse);
 					const fileId = extractFileId(uploadJson);
@@ -309,8 +360,9 @@ export class ToneClone implements INodeType {
 						} as JsonObject);
 					}
 
-					await this.helpers.httpRequestWithAuthentication.call(this, 'tonecloneApi', {
+					await this.helpers.httpRequestWithAuthentication.call(this, auth, {
 						method: 'POST',
+						disableFollowRedirect: true,
 						url: `/personas/${encodeURIComponent(personaId)}/files`,
 						baseURL,
 						headers: {
@@ -359,19 +411,16 @@ export class ToneClone implements INodeType {
 						binaryData.fileName || 'upload',
 					);
 					form.append('source', 'n8n');
-					const uploadResponse = await this.helpers.httpRequestWithAuthentication.call(
-						this,
-						'tonecloneApi',
-						{
-							method: 'POST',
-							url: '/files',
-							baseURL,
-							headers: { 'X-Client': client },
-							// n8n's axios adapter supports native FormData, older peer types only declare form-data.
-							body: form as unknown as IHttpRequestOptions['body'],
-							json: true,
-						},
-					);
+					const uploadResponse = await this.helpers.httpRequestWithAuthentication.call(this, auth, {
+						method: 'POST',
+						disableFollowRedirect: true,
+						url: '/files',
+						baseURL,
+						headers: { 'X-Client': client },
+						// n8n's axios adapter supports native FormData, older peer types only declare form-data.
+						body: form as unknown as IHttpRequestOptions['body'],
+						json: true,
+					});
 
 					const uploadJson = ensureJsonObject(uploadResponse);
 					const fileId = extractFileId(uploadJson);
@@ -386,8 +435,9 @@ export class ToneClone implements INodeType {
 						} as JsonObject);
 					}
 
-					await this.helpers.httpRequestWithAuthentication.call(this, 'tonecloneApi', {
+					await this.helpers.httpRequestWithAuthentication.call(this, auth, {
 						method: 'POST',
+						disableFollowRedirect: true,
 						url: `/personas/${encodeURIComponent(personaId)}/files`,
 						baseURL,
 						headers: {
@@ -423,7 +473,10 @@ export class ToneClone implements INodeType {
 			} catch (error) {
 				const status = Number(error?.httpCode ?? error?.statusCode ?? error?.response?.status);
 				const guidance: Record<number, string> = {
-					401: 'Check the ToneClone API key',
+					401:
+						auth === 'tonecloneOAuth2Api'
+							? 'Reconnect the ToneClone OAuth2 credential'
+							: 'Check the ToneClone API key',
 					403: 'Check access to this persona and your plan',
 					404: 'Check the selected persona and API URL',
 					402: 'Check ToneClone billing and draft allowance',
@@ -431,6 +484,8 @@ export class ToneClone implements INodeType {
 				};
 				const detail =
 					guidance[status] ||
+					(checkingConnection &&
+						'OAuth2 connection check failed. Reconnect the ToneClone credential if the problem persists. No draft or upload request was sent') ||
 					(error instanceof NodeOperationError
 						? error.message
 						: 'ToneClone request failed. Check your history before retrying');

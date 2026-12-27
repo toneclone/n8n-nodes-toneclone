@@ -99,3 +99,63 @@ test('loads own and built-in personas and knowledge, submits the selected IDs', 
 		knowledgeCardIds: ['card'],
 	});
 });
+
+test('OAuth2 uses the same credential for dropdowns and preflight and never retries a rejected draft', async () => {
+	const { request, run, load } = fixture({ authentication: 'oauth2' });
+	request
+		.mockResolvedValueOnce({})
+		.mockResolvedValueOnce([])
+		.mockResolvedValueOnce([])
+		.mockResolvedValueOnce({})
+		.mockResolvedValueOnce([])
+		.mockResolvedValueOnce({})
+		.mockResolvedValueOnce({ statusCode: 401, body: {} });
+	await node.methods.loadOptions.getPersonas.call(load);
+	await node.methods.loadOptions.getKnowledgeCards.call(load);
+	await expect(run()).rejects.toThrow(/Reconnect/);
+	expect(request.mock.calls.map(([, r]) => r.url)).toEqual([
+		'/user',
+		'/personas',
+		'/personas/builtin',
+		'/user',
+		'/knowledge',
+		'/user',
+		'/query',
+	]);
+	for (const [auth, r] of request.mock.calls) {
+		expect(auth).toBe('tonecloneOAuth2Api');
+		expect(r).toMatchObject({ baseURL: 'https://api.toneclone.ai', disableFollowRedirect: true });
+	}
+	expect(request.mock.calls[6][1].ignoreHttpStatusErrors).toBe(true);
+});
+
+test.each([{ statusCode: 401 }, new Error('sensitive')])(
+	'failed OAuth refresh stops before generation',
+	async (error) => {
+		const { request, run } = fixture({ authentication: 'oauth2' });
+		request.mockRejectedValue(error);
+		await expect(run()).rejects.toThrow(/Reconnect/);
+		expect(request).toHaveBeenCalledTimes(1);
+		expect(request.mock.calls[0][1].method).toBe('GET');
+	},
+);
+
+test('OAuth2 training uploads and attaches the sample', async () => {
+	const { request, run } = fixture({
+		authentication: 'oauth2',
+		resource: 'training',
+		operation: 'uploadText',
+		filename: 'voice',
+		content: 'Example',
+	});
+	request
+		.mockResolvedValueOnce({})
+		.mockResolvedValueOnce({ fileId: 'sample' })
+		.mockResolvedValueOnce({});
+	await run();
+	expect(request.mock.calls.map(([auth, r]) => [auth, r.url])).toEqual([
+		['tonecloneOAuth2Api', '/user'],
+		['tonecloneOAuth2Api', '/files/text'],
+		['tonecloneOAuth2Api', '/personas/alex/files'],
+	]);
+});
