@@ -117,7 +117,7 @@
         -176
       ],
       "parameters": {
-        "content": "## Set up and review · two drafts per run\nUse self-hosted n8n. Install **n8n-nodes-toneclone** and connect a [ToneClone API credential](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=template&utm_campaign=n8n&utm_content=blog) on each ToneClone step.\n\nFree includes one active API key shared across clients. If the slot is occupied, check your existing connection. Regenerating a key disconnects clients using the old one.\n\nChoose the same trained voice under **Persona Name or ID** in **Newsletter intro** and **Post for X**. Review the two outputs for repetition, dates, length and unsupported claims. Nothing posts or sends automatically.",
+        "content": "## Set up and review · two drafts per run\nInstall **n8n-nodes-toneclone** 1.1.0 or later in self-hosted n8n. On each ToneClone step, choose **OAuth2** and connect **ToneClone OAuth2 API**, or use **ToneClone API** with an [API key](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=template&utm_campaign=n8n&utm_content=blog). Check the account and callback before approving OAuth.\n\nIf a list shows an error after connecting, open that field’s menu and choose **Refresh List**. Repeat for each affected field.\n\nChoose the same trained voice under **Persona Name or ID** in **Newsletter intro** and **Post for X**. Review the two outputs for repetition, dates, length and unsupported claims. Nothing posts or sends automatically.",
         "width": 720,
         "height": 392
       }
