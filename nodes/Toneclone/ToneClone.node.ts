@@ -46,6 +46,21 @@ async function apiOrigin(context: ILoadOptionsFunctions | IExecuteFunctions, aut
 	return baseUrl(await context.getCredentials(auth));
 }
 
+// A new OAuth account may open a dropdown before its first execution.
+// /user bootstraps the account before plan-gated reads and refreshes stale tokens.
+async function checkOAuth(context: ILoadOptionsFunctions | IExecuteFunctions, auth: Auth) {
+	if (auth !== 'tonecloneOAuth2Api') return;
+	const baseURL = await apiOrigin(context, auth);
+	await context.helpers.httpRequestWithAuthentication.call(context, auth, {
+		method: 'GET',
+		baseURL,
+		url: '/user',
+		disableFollowRedirect: true,
+		headers: { 'X-Client': getClientHeader(baseURL) },
+		json: true,
+	});
+}
+
 async function list(context: ILoadOptionsFunctions | IExecuteFunctions, url: string, auth: Auth) {
 	const baseURL = await apiOrigin(context, auth);
 	const data = await context.helpers.httpRequestWithAuthentication.call(context, auth, {
@@ -151,6 +166,7 @@ export class ToneClone implements INodeType {
 		loadOptions: {
 			async getPersonas(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
 				const auth = credentialFor(this.getCurrentNodeParameter('authentication'));
+				await checkOAuth(this, auth);
 				const own = await list(this, '/personas', auth);
 				const builtIn =
 					this.getCurrentNodeParameter('resource') === 'training'
@@ -171,6 +187,7 @@ export class ToneClone implements INodeType {
 			},
 			async getKnowledgeCards(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
 				const auth = credentialFor(this.getCurrentNodeParameter('authentication'));
+				await checkOAuth(this, auth);
 				const cards = await list(this, '/knowledge', auth);
 				return cards.map((card) => ({
 					name: card.name,
@@ -201,14 +218,7 @@ export class ToneClone implements INodeType {
 					// n8n refreshes on a thrown 401. Do this on a safe read before a
 					// billable draft, which deliberately does not throw or replay on 401.
 					checkingConnection = true;
-					await this.helpers.httpRequestWithAuthentication.call(this, auth, {
-						method: 'GET',
-						baseURL,
-						url: '/user',
-						disableFollowRedirect: true,
-						headers: { 'X-Client': client },
-						json: true,
-					});
+					await checkOAuth(this, auth);
 					checkingConnection = false;
 				}
 				if (resource === 'query' && operation === 'generate') {

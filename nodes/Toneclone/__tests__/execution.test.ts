@@ -103,8 +103,10 @@ test('loads own and built-in personas and knowledge, submits the selected IDs', 
 test('OAuth2 uses the same credential for dropdowns and preflight and never retries a rejected draft', async () => {
 	const { request, run, load } = fixture({ authentication: 'oauth2' });
 	request
+		.mockResolvedValueOnce({})
 		.mockResolvedValueOnce([])
 		.mockResolvedValueOnce([])
+		.mockResolvedValueOnce({})
 		.mockResolvedValueOnce([])
 		.mockResolvedValueOnce({})
 		.mockResolvedValueOnce({ statusCode: 401, body: {} });
@@ -112,8 +114,10 @@ test('OAuth2 uses the same credential for dropdowns and preflight and never retr
 	await node.methods.loadOptions.getKnowledgeCards.call(load);
 	await expect(run()).rejects.toThrow(/Reconnect/);
 	expect(request.mock.calls.map(([, r]) => r.url)).toEqual([
+		'/user',
 		'/personas',
 		'/personas/builtin',
+		'/user',
 		'/knowledge',
 		'/user',
 		'/query',
@@ -122,7 +126,7 @@ test('OAuth2 uses the same credential for dropdowns and preflight and never retr
 		expect(auth).toBe('tonecloneOAuth2Api');
 		expect(r).toMatchObject({ baseURL: 'https://api.toneclone.ai', disableFollowRedirect: true });
 	}
-	expect(request.mock.calls[4][1].ignoreHttpStatusErrors).toBe(true);
+	expect(request.mock.calls[6][1].ignoreHttpStatusErrors).toBe(true);
 });
 
 test.each([{ statusCode: 401 }, new Error('sensitive')])(
