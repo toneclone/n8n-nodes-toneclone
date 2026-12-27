@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-toneclone",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "n8n community node for drafting emails and posts in your own writing voice with ToneClone.",
   "license": "MIT",
   "homepage": "https://toneclone.ai/n8n/?utm_source=npm&utm_medium=package&utm_campaign=n8n",
@@ -43,7 +43,8 @@
   "n8n": {
     "n8nNodesApiVersion": 1,
     "credentials": [
-      "dist/credentials/TonecloneApi.credentials.js"
+      "dist/credentials/TonecloneApi.credentials.js",
+      "dist/credentials/TonecloneOAuth2Api.credentials.js"
     ],
     "nodes": [
       "dist/nodes/Toneclone/ToneClone.node.js"
