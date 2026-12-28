@@ -60,16 +60,8 @@ describe('ToneClone Node', () => {
 			expect(credential.required).toBe(true);
 		});
 
-		test('should have requestDefaults configured', () => {
-			expect(node.description.requestDefaults).toBeDefined();
-
-			const requestDefaults = node.description.requestDefaults;
-			if (!requestDefaults) {
-				throw new Error('requestDefaults not configured');
-			}
-			expect(requestDefaults.baseURL).toBe('={{$credentials.apiUrl}}');
-			// Should NOT have Content-Type in defaults (allows multipart uploads)
-			expect(requestDefaults.headers).toBeUndefined();
+		test('omits declarative request defaults on the programmatic node', () => {
+			expect(node.description).not.toHaveProperty('requestDefaults');
 		});
 	});
 
