@@ -122,9 +122,6 @@ export class ToneClone implements INodeType {
 				displayOptions: { show: { authentication: ['oauth2'] } },
 			},
 		],
-		requestDefaults: {
-			baseURL: '={{$credentials.apiUrl}}',
-		},
 		properties: [
 			{
 				displayName: 'Authentication',
