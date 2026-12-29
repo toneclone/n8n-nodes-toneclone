@@ -36,4 +36,4 @@ Turn fictional meeting notes into a follow-up email you can review beside the or
 3. Choose your voice in **Persona Name or ID**. If the list shows an error after sign-in, choose **Refresh List** in the field menu. Repeat for **Knowledge Card Names or IDs** if needed.
 4. Click **Execute workflow** once. Compare the draft with the notes in **Review before sharing** before using your own notes.
 
-[Setup guide and fictional example](https://toneclone.ai/n8n/?utm_source=n8n&utm_medium=template_directory&utm_campaign=n8n&utm_content=meeting) · [Import workflow](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/fe6645581fe53b8c9d729afd3a7d7f27437b099d/workflows/meeting.json)
+[Setup guide and fictional example](https://toneclone.ai/n8n/?utm_source=n8n&utm_medium=template_directory&utm_campaign=n8n&utm_content=meeting) · [Import workflow](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/ed717b84fdd16fd3e46298518831eeafcd66b52d/workflows/meeting.json)
