@@ -93,13 +93,13 @@
       "typeVersion": 1,
       "position": [
         -64,
-        -464
+        -560
       ],
       "parameters": {
         "width": 976,
-        "height": 592,
+        "height": 688,
         "color": 1,
-        "content": "### How it works\nAfter a meeting, run this workflow manually to draft a follow-up email in your own voice. ToneClone receives the notes and returns an email body. Compare it with the original notes and checklist in **Review before sharing**. Each successful run uses one draft. Nothing is sent.\n\n### Setup\n1. Ask a workspace owner or admin to [install the verified ToneClone node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/) on n8n Cloud or self-hosted n8n. Tested with **n8n-nodes-toneclone 1.1.1** on self-hosted n8n 2.50.20.\n2. Use a ToneClone account with a trained voice and an available draft. In **Draft follow-up**, connect via OAuth2 or a ToneClone API key. Check the account and callback before approving OAuth.\n3. Select **Persona Name or ID**. If a dropdown fails after connecting, choose **Refresh List** in that field’s menu.\n4. Click **Execute workflow** with the fictional example. Verify the owners and deadlines, the tentative launch date and the unresolved price.\n\n### Customization\nReplace **notes** in **Meeting notes** with text you have permission to share with ToneClone. Adjust the prompt for your audience.\n\n![Manual trigger, meeting notes, ToneClone draft and review](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/f3f6b33dbfe99f3a5eb520cde8404c10600c4ef1/docs/meeting-workflow.png)"
+        "content": "### How it works\nLearn to turn meeting notes into a follow-up email in your own voice. Start manually with the sample, then change one fact and compare drafts. ToneClone receives the notes and returns an email body. Compare it with the original notes and checklist in **Review before sharing**. Each successful run uses one draft. Nothing is sent.\n\n### Setup\n1. Ask a workspace owner or admin to [install the verified ToneClone node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/) on n8n Cloud or self-hosted n8n. Tested with **n8n-nodes-toneclone 1.1.1** on self-hosted n8n 2.50.20.\n2. Use a ToneClone account with a trained voice and an available draft. In **Draft follow-up**, connect via OAuth2 or a ToneClone API key. Check the account and callback before approving OAuth.\n3. Select **Persona Name or ID**. If a dropdown fails after connecting, choose **Refresh List** in that field’s menu.\n4. Click **Execute workflow** with the fictional example. Verify the owners and deadlines, the tentative launch date and the unresolved price.\n\n### Customization\nReplace **notes** in **Meeting notes** with text you have permission to share with ToneClone. Keep the notes expression when you edit the prompt.\n\n![Manual trigger, meeting notes, ToneClone draft and review](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/f3f6b33dbfe99f3a5eb520cde8404c10600c4ef1/docs/meeting-workflow.png)"
       }
     },
     {
@@ -115,7 +115,7 @@
         "width": 448,
         "height": 336,
         "color": 7,
-        "content": "## Prepare meeting notes\nRun manually with the sample or edit the notes first."
+        "content": "## 1. Trace the input\nOpen **Meeting notes**. The **notes** field becomes the input for the drafting prompt."
       }
     },
     {
@@ -131,7 +131,39 @@
         "width": 448,
         "height": 336,
         "color": 7,
-        "content": "## Draft and review\nCompare the email with the notes before sharing."
+        "content": "## 2. Check the output\nCompare **draft** with **notes**. Use **check** to catch invented commitments."
+      }
+    },
+    {
+      "id": "99d3c8f5-293e-4aa1-9cbf-c19013882bed",
+      "name": "3. Change one fact",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        528
+      ],
+      "parameters": {
+        "width": 448,
+        "height": 240,
+        "color": 7,
+        "content": "## 3. Change one fact\nIn **Meeting notes**, replace “May 15 is a possible launch date” with “We confirmed May 15 for launch.” Run again for one more draft. Did the wording change from tentative to confirmed?"
+      }
+    },
+    {
+      "id": "7538c6b8-a31d-40a9-beda-eb8791e798a8",
+      "name": "4. Reuse the pattern",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        416,
+        528
+      ],
+      "parameters": {
+        "width": 448,
+        "height": 240,
+        "color": 7,
+        "content": "## 4. Reuse the pattern\nOpen **Draft follow-up**. The expression `{{ $json.notes }}` inserts the input into the prompt. In **Review before sharing**, **draft** reads the response while **notes** looks back to the original input. Keep both when adapting the prompt."
       }
     }
   ],
