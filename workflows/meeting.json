@@ -92,13 +92,46 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        -112
+        -64,
+        -464
       ],
       "parameters": {
-        "content": "## Set up and review · one draft per run\nInstall **n8n-nodes-toneclone** 1.1.0 or later in self-hosted n8n. On each ToneClone step, choose **OAuth2** and connect **ToneClone OAuth2 API**, or use **ToneClone API** with an [API key](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=template&utm_campaign=n8n&utm_content=meeting). Check the account and callback before approving OAuth.\n\nIf a list shows an error after connecting, open that field’s menu and choose **Refresh List**. Repeat for each affected field.\n\nChoose a trained voice in **Draft follow-up → Persona Name or ID**. Try the fictional notes first. Compare the result with the notes before sending manually. Nothing posts or sends automatically.",
-        "width": 720,
-        "height": 336
+        "width": 976,
+        "height": 592,
+        "color": 1,
+        "content": "### How it works\nAfter a meeting, run this workflow manually to draft a follow-up email in your own voice. ToneClone receives the notes and returns an email body. Compare it with the original notes and checklist in **Review before sharing**. Each successful run uses one draft. Nothing is sent.\n\n### Setup\n1. Ask a workspace owner or admin to [install the verified ToneClone node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/) on n8n Cloud or self-hosted n8n. Tested with **n8n-nodes-toneclone 1.1.1** on self-hosted n8n 2.50.20.\n2. Use a ToneClone account with a trained voice and an available draft. In **Draft follow-up**, connect via OAuth2 or a ToneClone API key. Check the account and callback before approving OAuth.\n3. Select **Persona Name or ID**. If a dropdown fails after connecting, choose **Refresh List** in that field’s menu.\n4. Click **Execute workflow** with the fictional example. Verify the owners and deadlines, the tentative launch date and the unresolved price.\n\n### Customization\nReplace **notes** in **Meeting notes** with text you have permission to share with ToneClone. Adjust the prompt for your audience.\n\n![Manual trigger, meeting notes, ToneClone draft and review](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/f3f6b33dbfe99f3a5eb520cde8404c10600c4ef1/docs/meeting-workflow.png)"
+      }
+    },
+    {
+      "id": "3638afe4-bc69-45b1-a9b7-d92097ebf3a8",
+      "name": "Prepare meeting notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        160
+      ],
+      "parameters": {
+        "width": 448,
+        "height": 336,
+        "color": 7,
+        "content": "## Prepare meeting notes\nRun manually with the sample or edit the notes first."
+      }
+    },
+    {
+      "id": "07b5be86-4337-457a-b120-dbc48bbd98a5",
+      "name": "Draft and review",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        416,
+        160
+      ],
+      "parameters": {
+        "width": 448,
+        "height": 336,
+        "color": 7,
+        "content": "## Draft and review\nCompare the email with the notes before sharing."
       }
     }
   ],
