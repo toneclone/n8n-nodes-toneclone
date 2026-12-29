@@ -1,6 +1,6 @@
 # Drafts for human review
 
-On n8n Cloud or self-hosted n8n, ask an owner or admin to [install the verified ToneClone node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/). We tested all three examples on n8n Cloud with OAuth2 and `n8n-nodes-toneclone` 1.1.1.
+On n8n Cloud or self-hosted n8n, ask an owner or admin to [install the verified ToneClone node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/). These examples support n8n Cloud with OAuth2 and `n8n-nodes-toneclone` 1.1.1.
 
 Download the JSON for your tutorial. In a new workflow, choose **More actions → Import JSON** and select the file. Leave the workflow unpublished. Run the fictional example before using any material you have permission to share. Inputs and drafts may appear in execution history.
 
@@ -36,14 +36,25 @@ The node returns text in `content`. The review step maps it to `draft` and keeps
 2. In **Identify two angles**, change “Twelve” to “Twenty” in angle B only. Run again. **Fix interview excerpts** should stop the workflow before drafting, even with angle A selected. Restore “Twelve”.
 3. To use your own interview, replace the transcript and both excerpts together. In **Choose one angle**, set `angle` to `{{ $json.angleA }}` or `{{ $json.angleB }}`. Verify team credit and get the founder’s approval before posting.
 
-## Turn a blog post into a newsletter introduction and an X post
+## Turn WordPress RSS posts into newsletter and X drafts
 
-[Download blog.json](blog.json) · Two drafts per full run
+[Download blog.json](blog.json) · Two drafts per article
 
 1. Select the same credential and trained voice in **Newsletter intro** and **Post for X**. Run the sample. Each prompt uses the article directly.
 2. Compare `newsletter` and `x` with `source`. The walk is new, and the orchard opened in 2018. Verify Saturday at 10 am and the north gate.
 3. Check `newsletterWords` against the 45–55 word target and `xCharacters` against the goal of fewer than 280 characters. These are estimates based on whitespace and JavaScript string length. Check links and emoji in X before posting.
-4. Change Saturday to Sunday in **Blog post**. Run again and check both drafts. If only the X step fails, keep the introduction and inspect the error before retrying.
+4. Replace the sample feed in **New RSS post** with a trusted, public, full-text RSS URL such as your WordPress site’s `/feed/`. The manual test reads the first item. Once published, the trigger checks hourly for newly dated articles. The sample feed is static.
+5. Inspect **Check article**. It prefers full WordPress content and stops the batch for articles outside 180–8,000 characters or with common truncation markers. An unmarked excerpt can still pass. Compare against the original. The workflow never fetches article links.
+6. Review scheduled output in execution history. If only the X step fails, keep the introduction and inspect the error before retrying. Reruns can duplicate drafts.
+
+## Create Gmail reply drafts in your own voice
+
+[Download gmail.json](gmail.json) · One ToneClone draft per accepted message
+
+1. Connect the same Gmail account to **Selected Gmail messages** and **Save Gmail draft**. Keep Simplify off and choose a trained voice in **Draft reply**.
+2. Send yourself a fictional plain-text email with `TCReplyLab8472` in its subject and no attachments. Run once. Look in Gmail Drafts and check the original thread, recipient and wording. Nothing sends automatically. Repeating the test may create a second draft.
+3. **Screen mail** skips common mailing lists, automated senders, ambiguous recipients and empty or oversized bodies. Reply-To takes precedence over From. Verify it before sending. The draft uses the latest incoming item’s body, which can include quoted history. The trigger can store message metadata and content in n8n execution history.
+4. Before enabling hourly checks, replace the test search with a narrow rule such as `in:inbox label:reply-queue -has:attachment`. Apply the label on arrival with a Gmail filter. Only include messages you have permission to process. Check every draft for assumptions and commitments.
 
 ## Troubleshooting
 
