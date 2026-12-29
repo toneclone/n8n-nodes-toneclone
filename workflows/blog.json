@@ -1,5 +1,5 @@
 {
-  "name": "Draft a newsletter introduction and social post from a blog post",
+  "name": "Turn a blog post into a newsletter intro and X post with ToneClone",
   "active": false,
   "nodes": [
     {
@@ -91,8 +91,20 @@
             {
               "id": "b0b8249e-4a0a-49a7-9005-ca3ce82da9fa",
               "name": "check",
-              "value": "Verify source claims, 40–60 words for the intro and the platform character count for X.",
+              "value": "Verify the event date, meeting point and source claims. Aim for 45–55 words and fewer than 280 characters. Confirm the final count on X.",
               "type": "string"
+            },
+            {
+              "id": "153eec99-d93c-4210-acbe-4442d9fa60db",
+              "name": "newsletterWords",
+              "type": "number",
+              "value": "={{ $('Newsletter intro').first().json.content.trim().split(/\\s+/).filter(Boolean).length }}"
+            },
+            {
+              "id": "99120745-1903-4898-ab73-4c12e19a6d87",
+              "name": "xCharacters",
+              "type": "number",
+              "value": "={{ $json.content.trim().length }}"
             }
           ]
         },
@@ -113,13 +125,78 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        -176
+        -64,
+        -592
       ],
       "parameters": {
-        "content": "## Set up and review · two drafts per run\nInstall **n8n-nodes-toneclone** 1.1.0 or later in self-hosted n8n. On each ToneClone step, choose **OAuth2** and connect **ToneClone OAuth2 API**, or use **ToneClone API** with an [API key](https://app.toneclone.ai/api-keys?utm_source=n8n&utm_medium=template&utm_campaign=n8n&utm_content=blog). Check the account and callback before approving OAuth.\n\nIf a list shows an error after connecting, open that field’s menu and choose **Refresh List**. Repeat for each affected field.\n\nChoose the same trained voice under **Persona Name or ID** in **Newsletter intro** and **Post for X**. Review the two outputs for repetition, dates, length and unsupported claims. Nothing posts or sends automatically.",
-        "width": 720,
-        "height": 392
+        "color": 1,
+        "width": 1024,
+        "height": 704,
+        "content": "### How it works\nFor newsletter editors and social teams, this exercise turns one blog post into two drafts. Run manually to write the newsletter introduction first. The X step reads the original article again so it does not inherit omissions from the introduction. A full run uses two drafts. Compare both with the source and the length estimates before sharing. Nothing publishes automatically.\n\n### Setup\n1. Ask an owner or admin to [install the verified node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/). Tested with **n8n-nodes-toneclone 1.1.1** on n8n Cloud. Self-hosted n8n also supports this node.\n2. In **Newsletter intro** and **Post for X**, connect a ToneClone account with a trained voice and available drafts. Choose **Connect to ToneClone** for OAuth or set up an API key manually. Approve only a sign-in you started. Cloud shares https://oauth.n8n.cloud/oauth2/callback. On self-hosted n8n, verify your own callback.\n3. Select **Persona Name or ID** in each ToneClone step. If options fail to load, choose **Refresh List** from each affected field’s menu.\n4. Click **Execute workflow** with the sample. Open **Review before sharing** to compare the results.\n\n### Customization\nChange Saturday to Sunday in **Blog post**. Run again and check both drafts for the new day. If only the second step fails, keep the first draft and inspect the error before retrying. Each successful generation counts. Use only material you have permission to share. Execution history may retain inputs and drafts.\n\n![Turn a blog post into a newsletter intro and X post with ToneClone](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/68217ddb829ab72ff350d95be06973d69386b9f3/docs/blog-workflow.png)"
+      }
+    },
+    {
+      "id": "70fde44f-096c-429b-99ea-b0472787ec34",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "1. Read the source",
+      "position": [
+        -64,
+        144
+      ],
+      "parameters": {
+        "width": 448,
+        "height": 336,
+        "color": 7,
+        "content": "## 1. Read the source\nThe orchard opened in 2018. Only the walk is new. Keep that distinction in both drafts."
+      }
+    },
+    {
+      "id": "0c01ff56-b107-414d-97ef-9528e1812917",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "2. Draft twice and compare",
+      "position": [
+        416,
+        144
+      ],
+      "parameters": {
+        "width": 688,
+        "height": 336,
+        "color": 7,
+        "content": "## 2. Draft twice and compare\nSelect the same trained voice in both ToneClone steps. Review the introduction and X post beside the original article."
+      }
+    },
+    {
+      "id": "7709c7e0-c69d-471e-b981-9535d1504c55",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "3. Trace the input",
+      "position": [
+        -64,
+        512
+      ],
+      "parameters": {
+        "width": 448,
+        "height": 224,
+        "color": 7,
+        "content": "## 3. Trace the input\nThe introduction uses `$json.post`. The X prompt uses `$('Blog post').first().json.post` to read the article directly instead of rewriting the first draft."
+      }
+    },
+    {
+      "id": "84573c22-b274-4ff9-8eb8-20349e7f92d8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "4. Check the limits",
+      "position": [
+        416,
+        512
+      ],
+      "parameters": {
+        "width": 688,
+        "height": 224,
+        "color": 7,
+        "content": "## 4. Check the limits\nAim for 45–55 words and fewer than 280 characters. Counts use whitespace and JavaScript string length. X can count links and emoji differently. Check the final post in the composer."
       }
     }
   ],
