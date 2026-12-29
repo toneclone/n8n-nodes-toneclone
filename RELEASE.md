@@ -31,9 +31,9 @@ If n8n shows **Error fetching options from ToneClone** after **Account connected
 
 Turn fictional meeting notes into a follow-up email you can review beside the original. Check the owners, deadlines, tentative launch date and unresolved price. The workflow stops at review and requires no mailbox. One successful run uses one draft.
 
-1. Install `n8n-nodes-toneclone` 1.1.0 or later on self-hosted n8n with community nodes enabled. Train a voice in ToneClone.
+1. Install `n8n-nodes-toneclone` using the verified node picker on n8n Cloud or self-hosted n8n. Tested on self-hosted n8n 2.50.20 with ToneClone 1.1.1. Train a voice in ToneClone.
 2. Import the workflow and open **Draft follow-up**. On instances with automatic client registration, choose **OAuth2** and connect **ToneClone OAuth2 API**. Check the account and callback before approving. Alternatively, use **ToneClone API** with an API key.
 3. Choose your voice in **Persona Name or ID**. If the list shows an error after sign-in, choose **Refresh List** in the field menu. Repeat for **Knowledge Card Names or IDs** if needed.
 4. Click **Execute workflow** once. Compare the draft with the notes in **Review before sharing** before using your own notes.
 
-[Setup guide and fictional example](https://toneclone.ai/n8n/?utm_source=n8n&utm_medium=template_directory&utm_campaign=n8n&utm_content=meeting) · [Import workflow](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/c3a3cb7f972e7e298ae9a8b8eaa60dd897ef88d6/workflows/meeting.json)
+[Setup guide and fictional example](https://toneclone.ai/n8n/?utm_source=n8n&utm_medium=template_directory&utm_campaign=n8n&utm_content=meeting) · [Import workflow](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/fe6645581fe53b8c9d729afd3a7d7f27437b099d/workflows/meeting.json)
