@@ -1,10 +1,12 @@
 # Drafts for human review
 
-In self-hosted n8n, enable community packages and install or update `n8n-nodes-toneclone` under **Settings → Community Nodes**. We tested the meeting draft with OAuth2 on self-hosted n8n 2.48.7 and ToneClone 1.1.0. We haven’t tested n8n Cloud.
+On n8n Cloud or self-hosted n8n, ask an owner or admin to [install the verified ToneClone node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/). We tested all three examples on n8n Cloud with OAuth2 and `n8n-nodes-toneclone` 1.1.1.
+
+Download the JSON for your tutorial. In a new workflow, choose **More actions → Import JSON** and select the file. Leave the workflow unpublished. Run the fictional example before using any material you have permission to share. Inputs and drafts may appear in execution history.
 
 ## Connect ToneClone
 
-- **OAuth2** on versions supporting dynamic client registration uses no API key slot. Choose **OAuth2** under **Authentication** and create a **ToneClone OAuth2 API** credential. In editors with a single credential picker, choose **Create new credential** and select **OAuth2**. Leave automatic registration enabled. Click **Connect**. Sign in or use **Switch account** before continuing. Check the account, permissions and full callback URL on the approval screen. Choose **Approve** only if the address belongs to your n8n instance. The callback ends in `/rest/oauth2-credential/callback`. If n8n asks for a client ID, update n8n or use an API key.
+- **OAuth2** uses no API key slot. Choose **Connect to ToneClone** or **setup manually → API Key → Automatic (recommended) → Connect**. Check any credential the editor selected automatically. Only approve a sign-in you started. Check the account and permissions. On Cloud, verify the shared redirect `https://oauth.n8n.cloud/oauth2/callback`. On self-hosted n8n, verify your own instance URL ending in `/rest/oauth2-credential/callback`.
 - **API Key** is the default. Store an [available key](https://app.toneclone.ai/api-keys?utm_source=github&utm_medium=guide&utm_campaign=n8n&utm_content=meeting) only in a **ToneClone API** credential and test it. Free includes one active key. Regenerating it disconnects clients that use it.
 
 If n8n shows **Error fetching options from ToneClone** after **Account connected**, open the menu beside **Persona Name or ID** and choose **Refresh List**. Repeat for **Knowledge Card Names or IDs** if needed. Refreshing a list uses no drafts. You can also close and reopen the node.
@@ -26,12 +28,22 @@ If n8n shows **Error fetching options from ToneClone** after **Account connected
 
 The node returns text in `content`. The review step maps it to `draft` and keeps `notes` and `check` beside it. n8n execution history can retain input and output. Check your retention settings before using real notes.
 
-## Experimental examples for testing
+## Draft a LinkedIn post from a founder interview
 
-Edit the source in the first Edit Fields node. Attach the credential and select the same trained voice under **Persona Name or ID** in every ToneClone step.
+[Download founder.json](founder.json) · One draft per successful run
 
-- [Founder interview → social draft](founder.json) uses **one draft**. Replace both angle fields with exact, distinct excerpts from your transcript. In **Choose one angle**, use `{{ $json.angleA }}` or `{{ $json.angleB }}` for the angle. Compare the result with the interview and reject invented quotes.
-- [Blog → newsletter and social copy](blog.json) uses **two drafts**. The second node reads the original post directly. Check the separate `newsletter` (40–60 words) and `x` (up to 280 characters) fields for length and factual accuracy. If only X fails, reuse the successful first output before executing the second step.
+1. Set the credential and trained voice in **Draft LinkedIn post**. Execute the sample and compare `draft`, `source` and `chosenExcerpt` in **Review before sharing**. The team moved the workshop. The selected passage says nothing about attendance.
+2. In **Identify two angles**, change “Twelve” to “Twenty” in angle B only. Run again. **Fix interview excerpts** should stop the workflow before drafting, even with angle A selected. Restore “Twelve”.
+3. To use your own interview, replace the transcript and both excerpts together. In **Choose one angle**, set `angle` to `{{ $json.angleA }}` or `{{ $json.angleB }}`. Verify team credit and get the founder’s approval before posting.
+
+## Turn a blog post into a newsletter introduction and an X post
+
+[Download blog.json](blog.json) · Two drafts per full run
+
+1. Select the same credential and trained voice in **Newsletter intro** and **Post for X**. Run the sample. Each prompt uses the article directly.
+2. Compare `newsletter` and `x` with `source`. The walk is new, and the orchard opened in 2018. Verify Saturday at 10 am and the north gate.
+3. Check `newsletterWords` against the 45–55 word target and `xCharacters` against the goal of fewer than 280 characters. These are estimates based on whitespace and JavaScript string length. Check links and emoji in X before posting.
+4. Change Saturday to Sunday in **Blog post**. Run again and check both drafts. If only the X step fails, keep the introduction and inspect the error before retrying.
 
 ## Troubleshooting
 
