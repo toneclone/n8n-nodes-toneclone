@@ -14,5 +14,6 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test -- --runInBand
+      - run: node --test tests/batches.mjs
       - run: npm run build
       - run: npm pack --dry-run
