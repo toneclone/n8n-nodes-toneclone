@@ -56,6 +56,33 @@ The node returns text in `content`. The review step maps it to `draft` and keeps
 3. **Screen mail** skips common mailing lists, automated senders, ambiguous recipients and empty or oversized bodies. Reply-To takes precedence over From. Verify it before sending. The draft uses the latest incoming item’s body, which can include quoted history. The trigger can store message metadata and content in n8n execution history.
 4. Before enabling hourly checks, replace the test search with a narrow rule such as `in:inbox label:reply-queue -has:attachment`. Apply the label on arrival with a Gmail filter. Only include messages you have permission to process. Check every draft for assumptions and commitments.
 
+## Turn a meeting summary into an unsent Gmail follow-up
+
+Choose [Zoom AI Companion](zoom.json) or [Granola](granola.json). Both create Gmail drafts with **no recipients**. Keep [meeting.json](meeting.json) for pasting notes without connecting a meeting provider.
+
+1. Import one template. Connect Gmail in **Create unsent draft** and choose a trained ToneClone voice in **Write follow-up**. Configure the two provider requests below. Keep credentials in n8n’s credential store.
+2. Select **Try fictional meeting** as the trigger before executing. This path bypasses the provider. It uses one ToneClone draft and creates one real, editable Gmail draft. Check that Saturday stays tentative in the Zoom sample or May 15 stays tentative in the Granola sample.
+3. Review titles before using **Hourly check**. Only mark meetings you can share by starting their titles with `[Follow-up] ` including the space. Treat this marker as a filter, never as proof of consent. Restrict account access to trusted sources. The list request reads metadata for all accessible results in the window. Detail responses and execution history may contain private information.
+4. Test the list and selection nodes with a fictional source first. Verify that only the intended ID passes. Check the detail response and draft against that source. Choose recipients yourself after checking commitments, dates and sensitive content.
+
+### Zoom AI Companion
+
+Use a licensed host with meeting summaries enabled. Create a user-managed [Zoom OAuth app](https://developers.zoom.us/docs/integrations/oauth/) with `meeting:read:list_summaries` and `meeting:read:summary`. Register the redirect URL shown in the n8n OAuth2 credential. Choose Authorization Code, authorization URL `https://zoom.us/oauth/authorize`, token URL `https://zoom.us/oauth/token` and Header authentication. Enter the app credentials and connect as the host. Use this credential in both HTTP Request nodes.
+
+The [Zoom API](https://developers.zoom.us/docs/api/meetings/) lists summaries created in the last 24 hours. Mark the meeting topic before the meeting. The workflow uses the occurrence UUID so recurring meetings stay separate. It prefers the Markdown summary and falls back to legacy overview and action fields.
+
+### Granola
+
+Create a [Granola personal API key](https://docs.granola.ai/introduction) with the smallest scope that can list and read the intended notes. Business or Enterprise access is required. A Notes by ID key cannot list notes. Create a Header Auth credential with name `Authorization` and value `Bearer YOUR_KEY`. Use it in both HTTP Request nodes.
+
+The workflow [lists notes](https://docs.granola.ai/api-reference/list-notes) updated in the last 24 hours and [reads each marked note](https://docs.granola.ai/api-reference/get-note) without requesting transcripts. It uses the generated Markdown summary or plain text. Check that updates appear in the list before relying on the schedule.
+
+### Scheduling and retries
+
+The hourly trigger runs at five minutes past the hour once published. The first check can include the preceding day. More than one page of results (page size 30) stops the run before drafting. Narrow the source or implement pagination for larger accounts. Empty summaries and summaries over 8,000 characters stop processing.
+
+Successful scheduled runs track saved IDs in workflow static data for 30 days. An edit to an already processed ID during this period will be skipped. Manual runs, overlapping executions and failures after a partial save can produce duplicate drafts. Check Gmail before retrying. Use execution history to investigate failures.
+
 ## Troubleshooting
 
 - **Missing node** — Install the package on your n8n instance before importing.
