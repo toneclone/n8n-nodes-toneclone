@@ -54,7 +54,7 @@ Use HTTPS for your editor, or HTTP on localhost for local testing. Behind a reve
 
 The connection can read account details, plan usage, personas and Knowledge Cards, generate drafts and upload training samples. To revoke it, open [Connected apps](https://app.toneclone.ai/connected-apps) and disconnect the installation. Also choose **Disconnect** in the n8n credential to clear the local connection. A current token can work for up to one hour. Switching a workflow back to API key leaves the grant in place.
 
-We tested OAuth on n8n Cloud with the verified 1.1.1 node. Try the [founder interview and blog tutorials](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows) with fictional input.
+We tested OAuth on n8n Cloud with the verified 1.1.1 node. Try the [Gmail, WordPress RSS and founder interview tutorials](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows) with fictional input.
 
 ## Operations
 
@@ -78,7 +78,7 @@ We tested OAuth on n8n Cloud with the verified 1.1.1 node. Try the [founder inte
 
 ## Use with an AI Agent
 
-In self-hosted n8n 1.107.3, open the AI Agent’s **Tool** connector and search for **ToneClone**. Choose **Write with Your Persona**, set the credential and voice, and review the returned text. Each successful generation uses a draft. The examples below run manually and require no agent.
+In self-hosted n8n 1.107.3, open the AI Agent’s **Tool** connector and search for **ToneClone**. Choose **Write with Your Persona**, set the credential and voice, and review the returned text. Each successful generation uses a draft. The tutorials support manual testing and require no agent.
 
 ## Usage
 
@@ -94,7 +94,7 @@ In self-hosted n8n 1.107.3, open the AI Agent’s **Tool** connector and search 
 
 ## Compatibility
 
-- Tested on self-hosted n8n 1.107.3 against the live ToneClone API and test fixtures. The founder interview and blog tutorials also passed on n8n Cloud using OAuth2 and ToneClone 1.1.1.
+- Tested on self-hosted n8n 1.107.3 against the live ToneClone API and test fixtures. The Gmail, WordPress RSS and founder interview tutorials also passed on n8n Cloud using OAuth2 and ToneClone 1.1.1.
 - Node is written in TypeScript and compiled to JavaScript by the GitHub Actions release workflow.
 - Uses only the built-in `n8n-workflow` peer dependency—no runtime dependencies are bundled.
 
