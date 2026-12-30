@@ -4,7 +4,7 @@ Draft emails and posts in your own writing voice with a trained ToneClone person
 
 **Before importing** — Enable community nodes and train a voice. With version 1.1.0 or later, you can sign in with [OAuth2](#oauth2) on n8n Cloud and supported self-hosted instances without using an API key slot. [API keys](#api-key) still work and remain the default.
 
-[Set up the meeting example](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows) · [Copy workflow URL for Import from URL](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/c3a3cb7f972e7e298ae9a8b8eaa60dd897ef88d6/workflows/meeting.json)
+[Set up the meeting example](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows) · [Download meeting.json for Import JSON](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/dcadbf04588b88f9a4cd60937ed3492ddb0ac1fc/workflows/meeting.json)
 
 ![n8n output showing the draft, notes and review checklist](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/main/docs/meeting-review.jpg)
 
@@ -84,7 +84,7 @@ In self-hosted n8n 1.107.3, open the AI Agent’s **Tool** connector and search 
 
 ### Generate a follow-up email
 
-[Import the meeting workflow](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/c3a3cb7f972e7e298ae9a8b8eaa60dd897ef88d6/workflows/meeting.json) and follow the [setup guide](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows). Choose a trained voice in Draft follow-up and attach your credential. The final step maps `content` to `draft` and shows it beside the original notes for human review. One successful run uses one draft. Nothing sends automatically. Leave retries off and check history after a timeout.
+[Import the meeting workflow](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/dcadbf04588b88f9a4cd60937ed3492ddb0ac1fc/workflows/meeting.json) and follow the [setup guide](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows). Choose a trained voice in Draft follow-up and attach your credential. The final step maps `content` to `draft` and shows it beside the original notes for human review. One successful run uses one ToneClone draft. Nothing sends automatically. Leave retries off and check history after a timeout.
 
 ### Upload an existing document for training
 
