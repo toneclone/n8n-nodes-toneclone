@@ -56,13 +56,25 @@ The node returns text in `content`. The review step maps it to `draft` and keeps
 3. **Screen mail** skips common mailing lists, automated senders, ambiguous recipients and empty or oversized bodies. Reply-To takes precedence over From. Verify it before sending. The draft uses the latest incoming item’s body, which can include quoted history. The trigger can store message metadata and content in n8n execution history.
 4. Before enabling hourly checks, replace the test search with a narrow rule such as `in:inbox label:reply-queue -has:attachment`. Apply the label on arrival with a Gmail filter. Only include messages you have permission to process. Check every draft for assumptions and commitments.
 
-## Turn a meeting summary into an unsent Gmail follow-up
+## Draft follow-up emails in Gmail from Zoom or Granola
 
-Choose [Zoom AI Companion](zoom.json) or [Granola](granola.json). Both create Gmail drafts with **no recipients**. Keep [meeting.json](meeting.json) for pasting notes without connecting a meeting provider.
+**Try either workflow without a paid Zoom or Granola account.** Select the fictional meeting to turn sample decisions and action items into a real Gmail draft in your writing style. Both workflows leave recipients blank. Nothing sends automatically.
 
-1. Import one template. Connect Gmail in **Create unsent draft** and choose a trained ToneClone voice in **Write follow-up**. Configure the two provider requests below. Keep credentials in n8n’s credential store.
-2. Select **Try fictional meeting** as the trigger before executing. This path bypasses the provider. It uses one ToneClone draft and creates one real, editable Gmail draft. Check that Saturday stays tentative in the Zoom sample or May 15 stays tentative in the Granola sample.
-3. Review titles before using **Hourly check**. Only mark meetings you can share by starting their titles with `[Follow-up] ` including the space. Treat this marker as a filter, never as proof of consent. Restrict account access to trusted sources. The list request reads metadata for all accessible results in the window. Detail responses and execution history may contain private information.
+- [Download the Zoom AI Companion workflow](zoom.json) to work from meeting summaries.
+- [Download the Granola workflow](granola.json) to work from meeting notes.
+- [Use pasted notes instead](meeting.json) if you want to review an email body in n8n without connecting Gmail.
+
+### Test with fictional notes
+
+The sample runs on n8n Cloud used ToneClone 1.1.1 and Gmail. No Zoom or Granola credentials were connected. Live meeting retrieval and scheduled polling remain unverified.
+
+1. Import one template. Connect Gmail in **Create unsent draft** and choose a trained ToneClone voice in **Write follow-up**. Leave both provider HTTP Request nodes unconfigured and keep the workflow unpublished.
+2. Open the trigger menu beside **Execute** and choose **From Try fictional meeting** once. This selection can start the run immediately. This path bypasses the provider. It uses one ToneClone draft and creates one real, editable Gmail draft. Check that Saturday stays tentative in the Zoom sample or May 15 stays tentative in the Granola sample.
+3. Open **Review in Gmail** to see the draft ID and subject. Compare the Gmail draft against **Fictional summary**. Check Mina’s Friday deadline or Theo’s May 9 deadline. Repeat with one changed date to see which details carry through. Each run creates another draft.
+
+### Connect a meeting provider for scheduled runs
+
+Configure both HTTP Request nodes with the same provider credential from n8n’s credential store. Review titles before using **Hourly check**. Only mark meetings you can share by starting their titles with `[Follow-up] ` including the space. Treat this marker as a filter, never as proof of consent. Restrict account access to trusted sources. The list request reads metadata for all accessible results in the window. Detail responses and execution history may contain private information.
 4. Test the list and selection nodes with a fictional source first. Verify that only the intended ID passes. Check the detail response and draft against that source. Choose recipients yourself after checking commitments, dates and sensitive content.
 
 ### Zoom AI Companion
@@ -79,7 +91,7 @@ The workflow [lists notes](https://docs.granola.ai/api-reference/list-notes) upd
 
 ### Scheduling and retries
 
-The hourly trigger runs at five minutes past the hour once published. The first check can include the preceding day. More than one page of results (page size 30) stops the run before drafting. Narrow the source or implement pagination for larger accounts. Empty summaries and summaries over 8,000 characters stop processing.
+The hourly trigger runs at five minutes past the hour once published. The first check can include the preceding day. More than one page of results (page size 30) stops the run before drafting, even if only one meeting has the prefix. Narrow the source or implement pagination for larger accounts. Empty summaries and summaries over 8,000 characters stop processing.
 
 Successful scheduled runs track saved IDs in workflow static data for 30 days. An edit to an already processed ID during this period will be skipped. Manual runs, overlapping executions and failures after a partial save can produce duplicate drafts. Check Gmail before retrying. Use execution history to investigate failures.
 
