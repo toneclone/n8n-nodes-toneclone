@@ -145,9 +145,9 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "return $input.all().map(({json: m}, i) => {\n  const id = m.meeting_uuid;\n  const title = String(m.meeting_topic || '').replace(/[\\r\\n]+/g, ' ');\n  if (!id || !/^\\[Follow-up\\]\\s+\\S/i.test(title)) throw new Error('Missing source ID or follow-up marker. Review the meeting.');\n  const summary = String(m.summary_content || '').trim() || [m.edited_summary || m.summary_overview, ...(Array.isArray(m.next_steps) ? m.next_steps : [])].filter(Boolean).join('\\n').trim();\n  if (!summary || summary.length > 8000) throw new Error('Review the source. Expected a nonempty summary of at most 8,000 characters.');\n  return {json: {key: 'zoom:' + id, subject: 'Follow-up: ' + title.replace(/^\\[Follow-up\\]\\s+/i, '').trim().slice(0,140), summary}, pairedItem: {item: i}};\n});"
+        "jsCode": "const text = value => typeof value === 'string' ? value.trim() : '';\nconst legacy = data => [\n  text(data?.summary_overview),\n  text(data?.summary_details),\n  ...(Array.isArray(data?.next_steps) ? data.next_steps.map(text) : [])\n].filter(Boolean).join('\\n');\nreturn $input.all().flatMap(({json: m}, i) => {\n  const id = m.meeting_uuid;\n  const title = String(m.meeting_topic || '').replace(/[\\r\\n]+/g, ' ');\n  if (!id || !/^\\[Follow-up\\]\\s+\\S/i.test(title)) throw new Error('Missing source ID or follow-up marker. Review the meeting.');\n  const summary = text(m.summary_content) || text(m.edited_summary) || legacy(m.edited_summary) || legacy(m);\n  if (!summary) return [];\n  if (summary.length > 8000) throw new Error('Review the source. Summary exceeds 8,000 characters.');\n  return [{json: {key: 'zoom:' + id, subject: 'Follow-up: ' + title.replace(/^\\[Follow-up\\]\\s+/i, '').trim().slice(0,140), summary}, pairedItem: {item: i}}];\n});"
       },
-      "notes": "Prefer summary_content Markdown. For older Zoom responses use the edited summary or overview and next steps. Check the title again and reject empty summaries or more than 8,000 characters."
+      "notes": "Prefer summary_content Markdown. For older Zoom responses use the edited summary or overview and next steps. Skip pending summaries without marking them saved. Reject invalid titles and summaries over 8,000 characters."
     },
     {
       "name": "Write follow-up",
@@ -276,7 +276,7 @@
         "width": 480,
         "height": 352,
         "color": 7,
-        "content": "### 3. Write in your voice\nOnly the summary enters the prompt. Empty summaries and those over 8,000 characters stop the run."
+        "content": "### 3. Write in your voice\nOnly the summary enters the prompt. Pending summaries are skipped. Summaries over 8,000 characters stop the run."
       }
     },
     {

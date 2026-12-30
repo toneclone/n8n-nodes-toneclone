@@ -93,7 +93,7 @@ The workflow [lists notes](https://docs.granola.ai/api-reference/list-notes) upd
 
 ### Scheduling and retries
 
-The hourly trigger runs at five minutes past the hour once published. The first check can include the preceding day. More than one page of results (page size 30) stops the run before drafting, even if only one meeting has the prefix. Narrow the source or implement pagination for larger accounts. Empty summaries and summaries over 8,000 characters stop processing.
+The hourly trigger runs at five minutes past the hour once published. The first check can include the preceding day. More than one page of results (page size 30) stops the run before drafting, even if only one meeting has the prefix. Narrow the source or implement pagination for larger accounts. A missing or blank summary is skipped without marking that meeting as saved. Other meetings continue. A later poll can pick it up while it is still in the source window. Summaries over 8,000 characters stop the batch before drafting.
 
 Successful scheduled runs track saved IDs in workflow static data for 30 days. An edit to an already processed ID during this period will be skipped. Manual runs, overlapping executions and failures after a partial save can produce duplicate drafts. Check Gmail before retrying. Use execution history to investigate failures.
 
