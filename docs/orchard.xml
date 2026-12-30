@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Orchard Journal — fictional tutorial feed</title>
+    <link>https://example.org/orchard/</link>
+    <description>Sample announcements for testing RSS workflows</description>
+    <item>
+      <title>First guided walk at the community orchard</title>
+      <link>https://example.org/orchard/walk</link>
+      <guid>https://example.org/orchard/walk</guid>
+      <pubDate>Mon, 04 May 2026 10:00:00 GMT</pubDate>
+      <description>Join our first guided walk…</description>
+      <content:encoded><![CDATA[<p>The community orchard has been open since 2018. Its first guided walk starts Saturday at 10 am by the north gate.</p><p>Volunteers will show visitors how to identify three apple varieties. The path is gravel. Bring water and comfortable shoes. The walk takes 40 minutes and there is no charge.</p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

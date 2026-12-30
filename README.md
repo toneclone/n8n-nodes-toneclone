@@ -1,8 +1,8 @@
 # ToneClone for n8n
 
-Draft emails and posts in your own writing voice with a trained ToneClone persona. In this self-hosted [n8n](https://n8n.io/) example, paste meeting notes and compare a follow-up email draft with the source. Nothing sends automatically.
+Draft emails and posts in your own writing voice with a trained ToneClone persona. In this [n8n](https://n8n.io/) example, paste meeting notes and compare a follow-up email draft with the source. Nothing sends automatically.
 
-**Before importing** — Enable community nodes and train a voice. With version 1.1.0 or later, you can sign in with [OAuth2](#oauth2) on supported self-hosted instances without using an API key slot. [API keys](#api-key) still work and remain the default.
+**Before importing** — Enable community nodes and train a voice. With version 1.1.0 or later, you can sign in with [OAuth2](#oauth2) on n8n Cloud and supported self-hosted instances without using an API key slot. [API keys](#api-key) still work and remain the default.
 
 [Set up the meeting example](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows) · [Copy workflow URL for Import from URL](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/c3a3cb7f972e7e298ae9a8b8eaa60dd897ef88d6/workflows/meeting.json)
 
@@ -11,6 +11,10 @@ Draft emails and posts in your own writing voice with a trained ToneClone person
 *A live ToneClone draft replayed in a local n8n editor with fictional meeting notes.*
 
 ## Installation
+
+On n8n Cloud, ask an owner or admin to search for **ToneClone** in the node picker and [install the verified node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/). Then follow the [OAuth2 setup](#oauth2).
+
+For manual installation on self-hosted n8n, follow these steps.
 
 1. Launch your self-hosted n8n instance with community packages enabled.
 2. Open *Settings → Community Nodes* in the editor UI.
@@ -38,10 +42,10 @@ npm install --legacy-peer-deps n8n-nodes-toneclone
 
 ### OAuth2
 
-On self-hosted n8n with dynamic client registration, ToneClone 1.1.0 registers the exact callback when you connect. You need neither an API key slot nor a developer account.
+On n8n Cloud and self-hosted n8n with dynamic client registration, ToneClone registers the exact callback when you connect. You need neither an API key slot nor a developer account.
 
-1. Choose **OAuth2** under **Authentication** and create a **ToneClone OAuth2 API** credential. In editors with a single credential picker, choose **Create new credential** and select **OAuth2**. Leave automatic registration enabled.
-2. Click **Connect**. Sign in or use **Switch account** before continuing. Check the account, permissions and full callback URL on the approval screen. Choose **Approve** only if the address belongs to your n8n instance.
+1. On Cloud, choose **Connect to ToneClone** or open **setup manually** and change **API Key** to **Automatic (recommended)**. In other editors, choose **OAuth2** under **Authentication** and create a **ToneClone OAuth2 API** credential. In editors with a single credential picker, choose **Create new credential** and select **OAuth2**. Leave automatic registration enabled.
+2. Click **Connect**. Sign in or use **Switch account** before continuing. Check the account, permissions and full callback URL on the approval screen. Approve only a connection you started. Cloud uses the shared redirect `https://oauth.n8n.cloud/oauth2/callback`. For self-hosted n8n, verify the address belongs to your instance.
 3. Select the connected credential on each ToneClone node and choose your trained voice. OAuth uses ToneClone’s hosted API and your normal draft allowance.
 
 If n8n shows **Error fetching options from ToneClone** after **Account connected**, open the menu beside **Persona Name or ID** and choose **Refresh List**. Repeat for **Knowledge Card Names or IDs** if needed. Refreshing a list uses no drafts. You can also close and reopen the node.
@@ -50,7 +54,7 @@ Use HTTPS for your editor, or HTTP on localhost for local testing. Behind a reve
 
 The connection can read account details, plan usage, personas and Knowledge Cards, generate drafts and upload training samples. To revoke it, open [Connected apps](https://app.toneclone.ai/connected-apps) and disconnect the installation. Also choose **Disconnect** in the n8n credential to clear the local connection. A current token can work for up to one hour. Switching a workflow back to API key leaves the grant in place.
 
-n8n Cloud requires a verified node. A Creator Portal login does not enable installation of an unpublished version. Cloud OAuth has not been validated.
+We tested OAuth on n8n Cloud with the verified 1.1.1 node. Try the [Zoom, Granola, Gmail, WordPress RSS and founder interview tutorials](https://github.com/toneclone/n8n-nodes-toneclone/tree/main/workflows) with fictional input.
 
 ## Operations
 
@@ -74,7 +78,7 @@ n8n Cloud requires a verified node. A Creator Portal login does not enable insta
 
 ## Use with an AI Agent
 
-In self-hosted n8n 1.107.3, open the AI Agent’s **Tool** connector and search for **ToneClone**. Choose **Write with Your Persona**, set the credential and voice, and review the returned text. Each successful generation uses a draft. The examples below run manually and require no agent.
+In self-hosted n8n 1.107.3, open the AI Agent’s **Tool** connector and search for **ToneClone**. Choose **Write with Your Persona**, set the credential and voice, and review the returned text. Each successful generation uses a draft. The tutorials support manual testing and require no agent.
 
 ## Usage
 
@@ -90,7 +94,7 @@ In self-hosted n8n 1.107.3, open the AI Agent’s **Tool** connector and search 
 
 ## Compatibility
 
-- Tested on self-hosted n8n 1.107.3 against the live ToneClone API and test fixtures. Cloud availability is unconfirmed.
+- Tested on self-hosted n8n 1.107.3 against the live ToneClone API and test fixtures. The Zoom, Granola, Gmail, WordPress RSS and founder interview tutorials also passed on n8n Cloud using OAuth2 and ToneClone 1.1.1.
 - Node is written in TypeScript and compiled to JavaScript by the GitHub Actions release workflow.
 - Uses only the built-in `n8n-workflow` peer dependency—no runtime dependencies are bundled.
 
