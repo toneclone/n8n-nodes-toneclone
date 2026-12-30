@@ -28,7 +28,7 @@
       "typeVersion": 2,
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "return $input.all().flatMap((item, i) => {\n  const p = item.json;\n  const text = String(p['content:encodedSnippet'] || p['content:encoded'] || p.contentSnippet || p.content || p.summary || '')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\\s+/g,' ').trim();\n  if (text.length < 180 || text.length > 8000 || /(…|\\.\\.\\.|read more|continue reading)\\W*$/i.test(text)) throw new Error('Check the RSS item. Use a full-text feed with 180–8000 characters per post and no trailing excerpt marker.');\n  return [{json:{post:String(p.title || '')+'\\n'+text,link:p.link || ''},pairedItem:{item:i}}];\n});"
+        "jsCode": "return $input.all().flatMap((item, i) => {\n  const p = item.json;\n  const text = String(p['content:encodedSnippet'] || p['content:encoded'] || p.contentSnippet || p.content || p.summary || '')\n    .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/gi,'&').replace(/&(?:hellip|#0*8230|#x0*2026);/gi,'…').replace(/\\s+/g,' ').trim();\n  if (text.length < 180 || text.length > 8000 || /(…|\\.\\.\\.|read more|continue reading)\\W*$/i.test(text)) throw new Error('Check the RSS item. Use a full-text feed with 180–8000 characters per post and no trailing excerpt marker.');\n  return [{json:{post:String(p.title || '')+'\\n'+text,link:p.link || ''},pairedItem:{item:i}}];\n});"
       },
       "position": [
         304,

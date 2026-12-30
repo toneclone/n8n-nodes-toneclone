@@ -137,9 +137,9 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "return $input.all().map(({json: m}, i) => {\n  const id = m.id;\n  const title = String(m.title || '').replace(/[\\r\\n]+/g, ' ');\n  if (!id || !/^\\[Follow-up\\]\\s+\\S/i.test(title)) throw new Error('Missing source ID or follow-up marker. Review the meeting.');\n  const summary = String(m.summary_markdown || '').trim() || String(m.summary_text || '').trim();\n  if (!summary || summary.length > 8000) throw new Error('Review the source. Expected a nonempty summary of at most 8,000 characters.');\n  return {json: {key: 'granola:' + id, subject: 'Follow-up: ' + title.replace(/^\\[Follow-up\\]\\s+/i, '').trim().slice(0,140), summary}, pairedItem: {item: i}};\n});"
+        "jsCode": "const text = value => typeof value === 'string' ? value.trim() : '';\nreturn $input.all().flatMap(({json: m}, i) => {\n  const id = m.id;\n  const title = String(m.title || '').replace(/[\\r\\n]+/g, ' ');\n  if (!id || !/^\\[Follow-up\\]\\s+\\S/i.test(title)) throw new Error('Missing source ID or follow-up marker. Review the meeting.');\n  const summary = text(m.summary_markdown) || text(m.summary_text);\n  if (!summary) return [];\n  if (summary.length > 8000) throw new Error('Review the source. Summary exceeds 8,000 characters.');\n  return [{json: {key: 'granola:' + id, subject: 'Follow-up: ' + title.replace(/^\\[Follow-up\\]\\s+/i, '').trim().slice(0,140), summary}, pairedItem: {item: i}}];\n});"
       },
-      "notes": "Prefer summary_markdown and fall back to summary_text. Check the title again and reject empty summaries or more than 8,000 characters."
+      "notes": "Prefer summary_markdown and fall back to summary_text. Skip pending summaries without marking them saved. Reject invalid titles and summaries over 8,000 characters."
     },
     {
       "name": "Write follow-up",
@@ -268,7 +268,7 @@
         "width": 480,
         "height": 352,
         "color": 7,
-        "content": "### 3. Write in your voice\nOnly the summary enters the prompt. Empty summaries and those over 8,000 characters stop the run."
+        "content": "### 3. Write in your voice\nOnly the summary enters the prompt. Pending summaries are skipped. Summaries over 8,000 characters stop the run."
       }
     },
     {
