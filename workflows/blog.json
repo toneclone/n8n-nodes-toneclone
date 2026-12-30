@@ -1,5 +1,5 @@
 {
-  "name": "Turn WordPress RSS posts into newsletter and X drafts with ToneClone",
+  "name": "Draft newsletter intros and X posts from WordPress RSS feeds with ToneClone",
   "nodes": [
     {
       "id": "aac0b98d-044d-4783-b685-70e61f54b34e",
@@ -19,7 +19,8 @@
       "position": [
         0,
         256
-      ]
+      ],
+      "notes": "Manual execution reads the first item. Scheduled checks use publication dates. Never embed credentials in feed URLs."
     },
     {
       "id": "aac53b9b-9f38-4c78-a2f5-6dc3c8c81894",
@@ -33,7 +34,8 @@
       "position": [
         304,
         256
-      ]
+      ],
+      "notes": "One article outside 180–8,000 characters or ending in a recognized truncation marker stops the entire batch. An unmarked excerpt may still pass."
     },
     {
       "parameters": {
@@ -48,7 +50,8 @@
         256
       ],
       "typeVersion": 1,
-      "id": "351604f6-11aa-4d38-bd42-25c61f708622"
+      "id": "351604f6-11aa-4d38-bd42-25c61f708622",
+      "notes": "Select a trained voice here and in Post for X before running. The first generation consumes a ToneClone draft even if the next step fails."
     },
     {
       "parameters": {
@@ -63,7 +66,8 @@
         256
       ],
       "typeVersion": 1,
-      "id": "75440af7-759f-424b-a603-eb9c17c2ff10"
+      "id": "75440af7-759f-424b-a603-eb9c17c2ff10",
+      "notes": "Read the matching article directly to avoid repeating omissions from the intro. Verify this node also has a voice selected."
     },
     {
       "parameters": {
@@ -122,7 +126,8 @@
         256
       ],
       "typeVersion": 3.4,
-      "id": "7586dd49-516b-41ea-aef8-d45c5106b4db"
+      "id": "7586dd49-516b-41ea-aef8-d45c5106b4db",
+      "notes": "Check for encoded HTML entities, dates and omissions. Word count uses whitespace. X may count emoji and links differently."
     },
     {
       "id": "260a90a2-c3ac-42b0-8d2f-f572e137dff2",
@@ -132,12 +137,12 @@
       "parameters": {
         "color": 1,
         "width": 1080,
-        "height": 832,
-        "content": "### How it works\nTurn each new WordPress or RSS article into two independent drafts in your voice. The hourly trigger checks publication dates. Each successful pair uses two ToneClone drafts. The final step puts the source next to both drafts for human review. Nothing publishes to social media or sends a newsletter.\n\n### Setup\n1. Ask an owner or admin to [install the verified ToneClone node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/) (n8n-nodes-toneclone 1.1.1). Connect ToneClone via OAuth2 or API key. Choose a trained voice in **Persona Name or ID** for each ToneClone action. Use **Refresh List** if options fail to load.\n2. Keep the workflow unpublished. Click **Execute workflow** to read the first item of the fictional orchard feed. Check that both drafts mention the walk accurately.\n3. Open **Review before sharing** and compare the counts and claims against the article. Repeating the run consumes more drafts.\n\n### Customization\nReplace the sample URL in **New RSS post** with a trusted full-text feed you can share, such as your WordPress site’s /feed/ URL. Test it manually before enabling hourly checks. A short excerpt or truncation marker stops the batch. Some feeds omit text without a marker, so always compare with the original. Check execution history for results and failures. History may retain articles and drafts. The sample feed is static.\n\n![Turn WordPress RSS posts into newsletter and X drafts with ToneClone](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/c560ec94731d0528c3629990891c29b685a25009/docs/rss-workflow.png)"
+        "height": 960,
+        "content": "### How it works\nTurn a full-text WordPress or other RSS feed into a newsletter introduction and an X post in your voice. Both drafts use the original article. The RSS trigger checks hourly when published. Review the results in n8n. No WordPress API, newsletter service or X account is needed. Nothing publishes automatically. A successful pair uses two ToneClone drafts.\n\n### Setup\n1. Ask an owner or admin to [install the verified ToneClone node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/) (n8n-nodes-toneclone 1.1.1). Connect ToneClone via OAuth2 or API key. Choose a trained voice in **Persona Name or ID** in both **Newsletter intro** and **Post for X** before running. Use **Refresh List** if options fail to load.\n2. Keep the workflow unpublished. Click **Execute workflow** to read the first item of the fictional orchard feed. Check that both drafts mention the walk accurately.\n3. Open **Review before sharing** and compare the counts and claims against the article. Repeating the run consumes more drafts.\n\n### Customization\nUse a public full-text feed you can share, such as your WordPress site’s /feed/ URL. Avoid secret tokens in URLs. Feed URLs, articles and drafts may persist in workflow data or execution history. Check scheduled results in execution history. Compare against the original for missing paragraphs and encoded punctuation like `&#8217;`. The sample feed is static.\n\n![Draft newsletter intros and X posts from WordPress RSS feeds with ToneClone](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/c560ec94731d0528c3629990891c29b685a25009/docs/rss-workflow.png)"
       },
       "position": [
         -80,
-        -800
+        -928
       ]
     },
     {
@@ -165,7 +170,7 @@
         "color": 7,
         "width": 272,
         "height": 384,
-        "content": "### 2. Inspect the text\nPrefer full WordPress content. The sample description is deliberately incomplete. Check the extracted text."
+        "content": "### 2. Inspect the text\nOne item outside 180–8,000 characters or with a recognized truncation marker stops the whole batch. Check that the sample uses the full article."
       },
       "position": [
         224,

@@ -30,31 +30,31 @@ The node returns text in `content`. The review step maps it to `draft` and keeps
 
 ## Draft a LinkedIn post from a founder interview
 
-[Download founder.json](founder.json) · One draft per successful run
+[Download founder.json](founder.json) · One ToneClone draft per successful run
 
 1. Set the credential and trained voice in **Draft LinkedIn post**. Execute the sample and compare `draft`, `source` and `chosenExcerpt` in **Review before sharing**. The team moved the workshop. The selected passage says nothing about attendance.
 2. In **Identify two angles**, change “Twelve” to “Twenty” in angle B only. Run again. **Fix interview excerpts** should stop the workflow before drafting, even with angle A selected. Restore “Twelve”.
-3. To use your own interview, replace the transcript and both excerpts together. In **Choose one angle**, set `angle` to `{{ $json.angleA }}` or `{{ $json.angleB }}`. Verify team credit and get the founder’s approval before posting.
+3. To use your own interview, replace the transcript and both excerpts together. Both passages are checked so either can be selected safely. In **Choose one angle**, keep **Expression** mode and set `angle` to `{{ $json.angleA }}` or `{{ $json.angleB }}`. Verify team credit and get the founder’s approval before posting. You review text in n8n without a LinkedIn connection. Remove the full transcript from the saved workflow before sharing exports and check execution history for sensitive material.
 
-## Turn WordPress RSS posts into newsletter and X drafts
+## Draft newsletter intros and X posts from WordPress RSS feeds with ToneClone
 
-[Download blog.json](blog.json) · Two drafts per article
+[Download blog.json](blog.json) · Two ToneClone drafts per article
 
-1. Select the same credential and trained voice in **Newsletter intro** and **Post for X**. Run the sample. Each prompt uses the article directly.
+1. Select the same credential and trained voice in **Newsletter intro** and **Post for X**. Check both actions before running. A successful introduction still uses a draft if the X action fails. Both prompts use the original article. No WordPress API, newsletter or X connection is needed.
 2. Compare `newsletter` and `x` with `source`. The walk is new, and the orchard opened in 2018. Verify Saturday at 10 am and the north gate.
 3. Check `newsletterWords` against the 45–55 word target and `xCharacters` against the goal of fewer than 280 characters. These are estimates based on whitespace and JavaScript string length. Check links and emoji in X before posting.
-4. Replace the sample feed in **New RSS post** with a trusted, public, full-text RSS URL such as your WordPress site’s `/feed/`. The manual test reads the first item. Once published, the trigger checks hourly for newly dated articles. The sample feed is static.
-5. Inspect **Check article**. It prefers full WordPress content and stops the batch for articles outside 180–8,000 characters or with common truncation markers. An unmarked excerpt can still pass. Compare against the original. The workflow never fetches article links.
+4. Replace the sample feed in **New RSS post** with a trusted, public, full-text RSS URL without tokens such as your WordPress site’s `/feed/`. The manual test reads the first item. Once published, the trigger checks hourly for newly dated articles. The sample feed is static.
+5. Inspect **Check article**. It prefers full WordPress content and stops the batch for articles outside 180–8,000 characters or with common truncation markers. One invalid item stops the entire batch. An unmarked excerpt can still pass. Check for undecoded punctuation such as `&#8217;` and avoid sharing execution logs containing feed content. Compare against the original. The workflow never fetches article links.
 6. Review scheduled output in execution history. If only the X step fails, keep the introduction and inspect the error before retrying. Reruns can duplicate drafts.
 
-## Create Gmail reply drafts in your own voice
+## Save Gmail reply drafts in your own voice with ToneClone
 
 [Download gmail.json](gmail.json) · One ToneClone draft per accepted message
 
 1. Connect the same Gmail account to **Selected Gmail messages** and **Save Gmail draft**. Keep Simplify off and choose a trained voice in **Draft reply**.
 2. Send yourself a fictional plain-text email with `TCReplyLab8472` in its subject and no attachments. Run once. Look in Gmail Drafts and check the original thread, recipient and wording. Nothing sends automatically. Repeating the test may create a second draft.
-3. **Screen mail** skips common mailing lists, automated senders, ambiguous recipients and empty or oversized bodies. Reply-To takes precedence over From. Verify it before sending. The draft uses the latest incoming item’s body, which can include quoted history. The trigger can store message metadata and content in n8n execution history.
-4. Before enabling hourly checks, replace the test search with a narrow rule such as `in:inbox label:reply-queue -has:attachment`. Apply the label on arrival with a Gmail filter. Only include messages you have permission to process. Check every draft for assumptions and commitments.
+3. **Screen mail** skips common mailing lists, automated senders, ambiguous recipients and empty or oversized bodies. Reply-To takes precedence over From. Verify it before sending. A skipped message produces no output. Messages without plain text or over 5,000 characters are skipped. ToneClone receives the accepted body, including quoted messages from other people. The trigger can store message metadata and content in n8n execution history.
+4. Before enabling hourly checks, replace the test search with a narrow rule such as `in:inbox label:reply-queue -has:attachment -from:me`. This excludes your own messages, so keep the original filter for the self-email test. Apply the label on arrival with a Gmail filter. Only include messages you have permission to process. Check every draft for assumptions and commitments.
 
 ## Draft follow-up emails in Gmail from Zoom or Granola
 
