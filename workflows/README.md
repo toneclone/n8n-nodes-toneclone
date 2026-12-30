@@ -11,10 +11,12 @@ Download the JSON for your tutorial. In a new workflow, choose **More actions �
 
 If n8n shows **Error fetching options from ToneClone** after **Account connected**, open the menu beside **Persona Name or ID** and choose **Refresh List**. Repeat for **Knowledge Card Names or IDs** if needed. Refreshing a list uses no drafts. You can also close and reopen the node.
 
-## Draft a follow-up email from meeting notes in your own voice with ToneClone
+## Draft a follow-up email from pasted meeting notes with ToneClone
+
+Review a draft in n8n without connecting a mailbox or a meeting provider. Pasted notes remain in the saved workflow and may appear in exports and execution history. Remove private content before sharing.
 
 1. [Train a voice](https://app.toneclone.ai/personas?utm_source=github&utm_medium=guide&utm_campaign=n8n&utm_content=meeting). Free includes 15 monthly drafts.
-2. In a new workflow choose **… → Import from URL** and paste the [raw meeting workflow link](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/c3a3cb7f972e7e298ae9a8b8eaa60dd897ef88d6/workflows/meeting.json). For a local copy, download [meeting.json](meeting.json) and choose **Import from File**. Leave it inactive.
+2. Download [meeting.json](meeting.json). In a new workflow choose **More actions → Import JSON** and select the file. Leave it unpublished.
 3. In **Draft follow-up**, select or create the credential you want to use as described above. Check any credential n8n selected automatically. Choose a trained voice from **Persona Name or ID**.
 4. Keep the fictional notes for the first run. Click **Execute workflow** once. Open **Review before sharing** and compare the draft with the notes. Check each owner, date, uncertainty and price before copying anything into an email. Nothing sends automatically. A successful run uses one draft.
 

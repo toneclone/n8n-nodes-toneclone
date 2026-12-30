@@ -17,7 +17,7 @@ Use the [submission guide](https://docs.n8n.io/connect/create-nodes/deploy-your-
 - Documentation — https://github.com/toneclone/n8n-nodes-toneclone#readme
 - Website — https://toneclone.ai/n8n/?utm_source=n8n&utm_medium=creator_portal&utm_campaign=n8n
 
-Draft follow-up emails, LinkedIn posts and newsletter introductions in your own writing voice with ToneClone for n8n. Sign in with OAuth2 on supported self-hosted instances or use an API key. Choose a trained persona, enter a prompt and optionally add Knowledge Cards for context. Review the draft in n8n. Use Upload Text or Upload File to add writing samples for training.
+Draft follow-up emails, LinkedIn posts and newsletter introductions in your own writing voice with ToneClone for n8n. Sign in with OAuth2 on n8n Cloud or supported self-hosted instances or use an API key. Choose a trained persona, enter a prompt and optionally add Knowledge Cards for context. Review the draft in n8n. Use Upload Text or Upload File to add writing samples for training.
 
 ## Reviewer setup notes
 
@@ -27,13 +27,13 @@ If n8n shows **Error fetching options from ToneClone** after **Account connected
 
 ## First template submission copy
 
-**Draft a follow-up email from meeting notes in your own voice with ToneClone**
+**Draft a follow-up email from pasted meeting notes with ToneClone**
 
-Turn fictional meeting notes into a follow-up email you can review beside the original. Check the owners, deadlines, tentative launch date and unresolved price. The workflow stops at review and requires no mailbox. One successful run uses one draft.
+Paste notes from any meeting to draft a follow-up in your writing style. Compare the email body with the original notes in n8n. Check the owners, deadlines, tentative launch date and unresolved price. The workflow stops at review and requires no mailbox. One successful run uses one ToneClone draft.
 
-1. Install `n8n-nodes-toneclone` 1.1.0 or later on self-hosted n8n with community nodes enabled. Train a voice in ToneClone.
-2. Import the workflow and open **Draft follow-up**. On instances with automatic client registration, choose **OAuth2** and connect **ToneClone OAuth2 API**. Check the account and callback before approving. Alternatively, use **ToneClone API** with an API key.
+1. Install `n8n-nodes-toneclone` using the verified node picker on n8n Cloud or self-hosted n8n. Tested on self-hosted n8n 2.50.20 with ToneClone 1.1.1. Train a voice in ToneClone.
+2. Choose **More actions → Import JSON** and select the downloaded file. Open **Draft follow-up**. Choose **Connect to ToneClone** for OAuth2. Check the account and callback before approving. Alternatively, use **ToneClone API** with an API key.
 3. Choose your voice in **Persona Name or ID**. If the list shows an error after sign-in, choose **Refresh List** in the field menu. Repeat for **Knowledge Card Names or IDs** if needed.
 4. Click **Execute workflow** once. Compare the draft with the notes in **Review before sharing** before using your own notes.
 
-[Setup guide and fictional example](https://toneclone.ai/n8n/?utm_source=n8n&utm_medium=template_directory&utm_campaign=n8n&utm_content=meeting) · [Import workflow](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/c3a3cb7f972e7e298ae9a8b8eaa60dd897ef88d6/workflows/meeting.json)
+[Setup guide and fictional example](https://toneclone.ai/n8n/?utm_source=n8n&utm_medium=template_directory&utm_campaign=n8n&utm_content=meeting) · [Import workflow](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/dcadbf04588b88f9a4cd60937ed3492ddb0ac1fc/workflows/meeting.json)
