@@ -11,7 +11,8 @@
         272
       ],
       "typeVersion": 1,
-      "id": "46d23a2f-8425-485f-9d19-e9a95b380693"
+      "id": "46d23a2f-8425-485f-9d19-e9a95b380693",
+      "notes": "Run the fictional interview manually. No LinkedIn connection is required."
     },
     {
       "parameters": {
@@ -34,7 +35,8 @@
         272
       ],
       "typeVersion": 3.4,
-      "id": "48fcdd24-4b39-47b2-b1b6-9dd4eafcf95c"
+      "id": "48fcdd24-4b39-47b2-b1b6-9dd4eafcf95c",
+      "notes": "The pasted transcript stays in this workflow. Remove private content before sharing a copy."
     },
     {
       "parameters": {
@@ -69,7 +71,8 @@
         272
       ],
       "typeVersion": 3.4,
-      "id": "01e30903-5fff-45fc-8a91-221e5d34c9dd"
+      "id": "01e30903-5fff-45fc-8a91-221e5d34c9dd",
+      "notes": "Copy two distinct passages exactly, including capitalization and punctuation."
     },
     {
       "parameters": {
@@ -104,7 +107,8 @@
         272
       ],
       "typeVersion": 3.4,
-      "id": "aba57404-95be-4413-a75b-2b462c67c87d"
+      "id": "aba57404-95be-4413-a75b-2b462c67c87d",
+      "notes": "Keep Expression mode. Select angleA or angleB to decide which passage goes to ToneClone."
     },
     {
       "parameters": {
@@ -119,7 +123,8 @@
         272
       ],
       "typeVersion": 1,
-      "id": "9c82e47b-e6f6-4d09-932b-1edf0ab073ff"
+      "id": "9c82e47b-e6f6-4d09-932b-1edf0ab073ff",
+      "notes": "Preserve the team’s role. Do not infer outcomes that the founder did not mention."
     },
     {
       "parameters": {
@@ -160,7 +165,8 @@
         272
       ],
       "typeVersion": 3.4,
-      "id": "2f43132d-f7d9-4f81-800f-694a70ab8998"
+      "id": "2f43132d-f7d9-4f81-800f-694a70ab8998",
+      "notes": "Review the post against the excerpt in n8n. Publish separately only with approval."
     },
     {
       "id": "3a32bae2-fefe-4773-8db4-0c4da7b69b0c",
@@ -169,13 +175,13 @@
       "typeVersion": 1,
       "position": [
         -64,
-        -592
+        -720
       ],
       "parameters": {
         "color": 1,
         "width": 1024,
-        "height": 704,
-        "content": "### How it works\nFor founders and editors, this exercise shows how to write about one decision without inventing an outcome. Run manually to check two excerpts against a fictional interview. Only the selected excerpt goes to ToneClone. If either excerpt is missing, repeated or absent from the transcript, the workflow stops before drafting. A successful run uses one draft. Nothing publishes automatically.\n\n### Setup\n1. Ask an owner or admin to [install the verified node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/). Tested with **n8n-nodes-toneclone 1.1.1** on n8n Cloud. Self-hosted n8n also supports this node.\n2. In **Draft LinkedIn post**, connect a ToneClone account with a trained voice and available drafts. Choose **Connect to ToneClone** for OAuth or set up an API key manually. Approve only a sign-in you started. Cloud shares https://oauth.n8n.cloud/oauth2/callback. On self-hosted n8n, verify your own callback.\n3. Select **Persona Name or ID** in each ToneClone step. If options fail to load, choose **Refresh List** from each affected field’s menu.\n4. Click **Execute workflow** with the sample. Open **Review before sharing** to compare the results.\n\n### Customization\nReplace the transcript and both excerpts together. Try switching to angle B. Did the post distinguish attendance from repeat visits? Compare the draft with the chosen excerpt and ask the founder to approve it. Use only material you have permission to share. Execution history may retain inputs and drafts.\n\n![Draft a LinkedIn post from a founder interview with ToneClone](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/68217ddb829ab72ff350d95be06973d69386b9f3/docs/founder-workflow.png)"
+        "height": 832,
+        "content": "### How it works\nPaste a founder interview and choose one of two verbatim excerpts for a first-person LinkedIn post. Both passages must be present and distinct so you can switch angles without using an unchecked quote. Only the chosen excerpt goes to ToneClone. Review the text in n8n without connecting LinkedIn. One successful run uses one ToneClone draft. Nothing publishes.\n\n### Setup\n1. Ask an owner or admin to [install the verified node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/). Tested with **n8n-nodes-toneclone 1.1.1** on n8n Cloud. Self-hosted n8n also supports this node.\n2. In **Draft LinkedIn post**, connect a ToneClone account with a trained voice and available drafts. Choose **Connect to ToneClone** for OAuth or set up an API key manually. Approve only a sign-in you started. Cloud shares https://oauth.n8n.cloud/oauth2/callback. On self-hosted n8n, verify your own callback.\n3. Select **Persona Name or ID** in **Draft LinkedIn post**. If options fail to load, choose **Refresh List** from each affected field’s menu.\n4. Click **Execute workflow** with the sample. Open **Review before sharing** to compare the results.\n\n### Customization\nReplace the transcript and both excerpts together. In **Choose one angle**, keep **Expression** mode when switching to `{{ $json.angleB }}`. Does the post distinguish attendance from repeat visits? Check team credit and get approval before posting. Only share authorized material. The full transcript remains in the saved workflow and can appear in exports and execution history.\n\n![Draft a LinkedIn post from a founder interview with ToneClone](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/68217ddb829ab72ff350d95be06973d69386b9f3/docs/founder-workflow.png)"
       }
     },
     {
@@ -210,7 +216,8 @@
           "combinator": "and"
         },
         "options": {}
-      }
+      },
+      "notes": "Validate both choices before drafting so switching angles cannot introduce an unchecked excerpt."
     },
     {
       "id": "dcfe8761-b5c6-41cc-b96e-2d2a0af99e3c",
@@ -223,7 +230,8 @@
       ],
       "parameters": {
         "errorMessage": "Paste two distinct excerpts from the transcript and select one of them in Choose one angle."
-      }
+      },
+      "notes": "Check the transcript and both excerpts, then restore the angle expression."
     },
     {
       "id": "4c63b8da-929f-41c4-9223-d529446bf207",
@@ -302,7 +310,7 @@
         "width": 448,
         "height": 272,
         "color": 7,
-        "content": "## Fix a mismatch\nCheck capitalization, punctuation and spaces. Copy both excerpts directly from the transcript."
+        "content": "## Fix a mismatch\nCopy both passages exactly. In **Choose one angle**, keep **Expression** mode and use `{{ $json.angleA }}` or `{{ $json.angleB }}`."
       }
     }
   ],

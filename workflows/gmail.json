@@ -1,5 +1,5 @@
 {
-  "name": "Create Gmail reply drafts in your own voice with ToneClone",
+  "name": "Save Gmail reply drafts in your own voice with ToneClone",
   "nodes": [
     {
       "id": "a5aa2d72-c136-4ed6-a0db-efe00448e707",
@@ -27,7 +27,8 @@
       "position": [
         0,
         256
-      ]
+      ],
+      "notes": "Keep Simplify off. The unique test subject permits a self-email. Change the filter before enabling the schedule."
     },
     {
       "id": "d366703d-8f18-4b89-914b-2fd5503c6b99",
@@ -41,7 +42,8 @@
       "position": [
         304,
         256
-      ]
+      ],
+      "notes": "No output can mean a message was skipped. Check for missing plain text, more than 5,000 characters, mailing lists or automated senders."
     },
     {
       "parameters": {
@@ -56,7 +58,8 @@
         256
       ],
       "typeVersion": 1,
-      "id": "7d3d7ef1-de2c-4409-8743-71bb053664e7"
+      "id": "7d3d7ef1-de2c-4409-8743-71bb053664e7",
+      "notes": "Review quoted history before authorizing mail for processing. Check for invented commitments."
     },
     {
       "id": "851291b4-4700-43a3-bce8-4d206dfa65bf",
@@ -77,7 +80,8 @@
       "position": [
         912,
         256
-      ]
+      ],
+      "notes": "Save one plain-text draft using the original thread ID and subject. Reply-To takes priority over From."
     },
     {
       "id": "f5e728dd-afe4-4077-bd0f-2162806f74cd",
@@ -112,7 +116,8 @@
       "position": [
         1216,
         256
-      ]
+      ],
+      "notes": "Verify the recipient, thread and facts in Gmail. Repeating a run may create another draft."
     },
     {
       "id": "fdd00a48-1e68-4876-b5fe-d13738087c2b",
@@ -122,12 +127,12 @@
       "parameters": {
         "color": 1,
         "width": 1080,
-        "height": 832,
-        "content": "### How it works\nCreate an editable Gmail reply in your own voice for each matching message. The trigger checks hourly. A filter skips common automated emails and incomplete messages. Only the body goes into the ToneClone prompt. Gmail saves the result in the original thread. Nothing sends automatically. Each generation uses one draft.\n\n### Setup\n1. Ask an owner or admin to [install the verified ToneClone node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/) (n8n-nodes-toneclone 1.1.1). Connect ToneClone via OAuth2 or API key. Choose a trained voice in **Persona Name or ID** for each ToneClone action. Use **Refresh List** if options fail to load.\n2. Connect the same Gmail mailbox in the trigger and **Save Gmail draft**. Use a test inbox. Send yourself a fictional plain-text email with **TCReplyLab8472** in its subject, without attachments.\n3. Leave this workflow unpublished. Click **Execute workflow** once. Check Gmail Drafts for the recipient, thread and wording. Repeated tests can create duplicate drafts.\n\n### Customization\nReplace the test subject filter with a narrow Gmail search such as **in:inbox label:reply-queue -has:attachment**. Apply the label with a Gmail filter on arrival. Test with mail you have permission to share before activating. The full message may include earlier replies. Execution history may retain mail and drafts. Review each recipient carefully because Reply-To can differ from From.\n\n![Create Gmail reply drafts in your own voice with ToneClone](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/c560ec94731d0528c3629990891c29b685a25009/docs/gmail-workflow.png)"
+        "height": 960,
+        "content": "### How it works\nTurn selected Gmail messages into unsent, plain-text replies in the original thread. Gmail checks hourly when published. The filter skips common automated messages and bodies without usable text. Each generation uses one ToneClone draft. Review the draft and recipient in Gmail. Nothing sends automatically.\n\n### Setup\n1. Ask an owner or admin to [install the verified ToneClone node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes/) (n8n-nodes-toneclone 1.1.1). Connect ToneClone via OAuth2 or API key. Choose a trained voice in **Persona Name or ID** in **Draft reply**. Use **Refresh List** if options fail to load.\n2. Connect the same Gmail mailbox in the trigger and **Save Gmail draft**. Use a test inbox. Send yourself a fictional plain-text email with **TCReplyLab8472** in its subject, without attachments.\n3. Leave this workflow unpublished. Click **Execute workflow** once. Check Gmail Drafts for the recipient, thread and wording. Repeated tests can create duplicate drafts.\n\n### Customization\nFor production only, replace the test search with `in:inbox label:reply-queue -has:attachment -from:me`. Apply the label on arrival. Keep the self-email exercise separate because this rule excludes your own messages. Only process authorized mail. ToneClone receives the message body, including any quoted thread history. Mail and drafts can persist in execution logs. Verify Reply-To before sending.\n\n![Save Gmail reply drafts in your own voice with ToneClone](https://raw.githubusercontent.com/toneclone/n8n-nodes-toneclone/c560ec94731d0528c3629990891c29b685a25009/docs/gmail-workflow.png)"
       },
       "position": [
         -80,
-        -800
+        -928
       ]
     },
     {
@@ -155,7 +160,7 @@
         "color": 7,
         "width": 272,
         "height": 384,
-        "content": "### 2. Screen mail\nSkip lists, automated senders, empty bodies and messages over 5,000 characters. Check the recipient."
+        "content": "### 2. Screen mail\nNo output? Check for automated senders, empty text, HTML-only mail without a text fallback or bodies over 5,000 characters."
       },
       "position": [
         224,
